@@ -24,6 +24,22 @@ AI can produce code, interfaces, stories and games. Functional correctness alone
 
 We want agents such as Claude Code, Codex and Antigravity to learn from real human feedback, not imitate a single style or equate model ratings with human experience.
 
+## Product focus: learn judgment, not just style
+
+Open Taste is a judgment layer for existing agents, centered on **understanding why a result works, what to preserve, what to remove, and where that reasoning transfers**. It is not another coding harness, an arbitrary aesthetic rulebook, or an unverified taste score.
+
+| Priority | Capability | How we will test it |
+|---|---|---|
+| P0 | Contextual judgment | Identify concrete strengths, weaknesses and trade-offs; justify Keep / Change / Remove, including "no change." |
+| P0 | Human feedback distillation | Capture confirmed reasons and correction scope with consent; distinguish one-off requests, personal preferences and portable principles. |
+| P0 | Transfer | OT-TRANSFER-001: apply a learned reason from Night Courier to a different, calm garden puzzle; test a counter-context, not copying surface features. |
+| P0 | Regression protection | OT-REG-001: improve a card's hierarchy while preserving approved strengths and functionality; check actual output plus human preference. |
+| P1 | Opt-in integration | Only after the first evidence gate, make safe installation easy without replacing existing project instructions, memory, or tool settings. |
+
+First prove benefit with OT-FUN-001, a matched **with vs. without Open Taste** game experiment, including a plain brief/short-note baseline, human blind evaluation, optional replay, functional checks, development time and token cost. Source methods are triaged as candidates, requiring evidence, accepted within context, or rejected. Do not interpret human taste as one universally correct style.
+
+All five capabilities and benchmark activities are **planned**; see the actionable [docs/todo.md](docs/todo.md). The first implementation/validation route is cloud Antigravity. No performance or preference improvement is claimed until observed.
+
 ## Twenty domains of human taste
 
 | # | Domain | What good judgment means |
