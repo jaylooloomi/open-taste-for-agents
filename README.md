@@ -95,6 +95,25 @@ These are public projects and research sources identified on 2026-12-25. Their c
 | [Argilla](https://github.com/argilla-io/argilla) | Human feedback and data annotation infrastructure | 真人回饋及標註工具；不等於品味模型。 |
 | [21st Taste](https://mcp.21st.dev/docs/taste) / [public skills](https://github.com/21st-dev/skill) | Project-specific preferences and reasons; public agent skills | 專案偏好和理由的保存及公開 Skills；不是整個商業服務都開源。 |
 
+### Reference URL catalog / 參考資源網址表
+
+The eight prior-art groups above are expanded below to include their direct project, product-documentation and research-paper URLs. The table distinguishes source access from permission to reuse code, data and assets. These are references identified during research, not an approved external dataset or a claim that the reported results have been reproduced.
+
+| Resource | URL | Type | What it covers | License / reuse caution | What to learn |
+|---|---|---|---|---|---|
+| human-taste-skill | <https://github.com/Alpha-Mintamir/human-taste-skill> | Open-source skill | UX, code and content review | MIT | Evaluation rubrics and critique reports; not human-validated taste by itself. |
+| taste-skills | <https://github.com/Dragoon0x/taste-skills> | Open-source skill collection | Visual design, typography and interaction | MIT | Concrete design heuristics and instructions; test against different briefs rather than treating them as universal rules. |
+| RecursiveGameCreator | <https://github.com/IMBALDY/RecursiveGameCreator> | Open-source game harness | Design, build, play and review loop | MIT code; assets separate | Iterative game experience workflow; agent play and task scores do not establish human fun. |
+| TASTE | <https://github.com/purvanshi/taste> | Research code / preference data | Designer preference pairs and scoring model | MIT code; dataset terms separately verify | Human designer comparisons and scorer; compare transferable reasons versus rating alone. |
+| TASTE paper | <https://arxiv.org/abs/2605.20731> | Research paper | Designer preference methodology | Publication and reuse terms separate | Study benchmark design and limitations; do not import paper or dataset wholesale. |
+| WritingPreferenceBench | <https://github.com/WritingPreferenceBench/Writing-Preference-Bench> | Research benchmark | 1,800 English/Chinese writing pairs, including humor | README indicates ODC-BY and research/education use; verify before reuse | Study human preference pairs matched on objective factors and evaluator limitations. |
+| Taste Calibrator | <https://github.com/wangxianda941030/taste-calibrator-skill> | Open-source skill | Personal taste discovery and counterexamples | MIT | Adaptive comparison, eliciting reasons and calibrating within-person preferences. |
+| Argilla | <https://github.com/argilla-io/argilla> | Open-source annotation platform | Human feedback workflows | Check repository license and any data terms before reuse | Annotation infrastructure, rater disagreements and evidence governance; not a taste engine. |
+| 21st Taste | <https://mcp.21st.dev/docs/taste> | Public product documentation | Project preference examples, reasons and retrieval | Product/platform not assumed open source | Study preference capture and correction workflows. |
+| 21st public skills | <https://github.com/21st-dev/skill> | Public skill repository | Agent integration | Check repository and individual asset terms | Study the agent interface separately from the commercial service. |
+
+繁中：每筆提供直接網址、資源類型、研究用途、授權注意事項與可借鏡之處。公開可讀不等於允許複製。三家 Harness 的官方規則與 Skills 來源另見 [Agent interoperability](docs/agent-integration.md)。
+
 The proposed contribution is not a new universal rating rubric: it is a shared, context-aware, human-evidence-centered Taste Pool spanning domains, with feedback and revision loops usable by multiple agents. The combination is a hypothesis to validate, not a claim of novelty. Evaluate against existing domain tools and simple A/B comparisons before building a large system.
 
 ### Evaluation and roadmap
