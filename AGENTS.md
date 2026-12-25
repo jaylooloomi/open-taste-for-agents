@@ -15,5 +15,5 @@ This is a research-first, Markdown-native effort to help agents learn contextual
 
 ## Maintain the project
 - TASTE.md is the single canonical judgment workflow. .agents/skills/open-taste/SKILL.md and .claude/skills/open-taste/SKILL.md are identical entry adapters; update together if a change is necessary.
-- Use the case template for contributions; validate required fields and links. Maintain English and Traditional Chinese summaries in README.md when altering the project's public scope.
+- Use the case template for contributions; validate required fields and links. Maintain the English README.md and Traditional Chinese README.zh-TW.md in sync when altering the project's public scope.
 - Report observed tests separately from planned tests. This draft has no installable engine, live service, validated dataset or benchmark scores.
