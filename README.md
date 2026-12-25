@@ -10,11 +10,11 @@
 
 ## Agent integration (v0 draft)
 
-This repository now includes a **Markdown-first, instructions-only interoperability layer**, not a working taste engine or dataset. Start from [AGENTS.md](AGENTS.md) and [TASTE.md](TASTE.md). The [architecture and compatibility matrix](docs/agent-integration.md) explain how to opt in from Claude Code, Codex and Antigravity. A standard [open-taste skill](.agents/skills/open-taste/SKILL.md) delegates to the same canonical content; the [Claude entry](.claude/skills/open-taste/SKILL.md) is equivalent. [Taste Pool schema](taste-pool/README.md), [case template](taste-pool/case-template.md) and [evaluation protocol](docs/evaluation.md) define how evidence will be collected and tested. No human-rated cases are published yet.
+This repository now includes a **Markdown-first, instructions-only interoperability layer**, not a working taste engine or dataset. Start from [AGENTS.md](AGENTS.md) and [TASTE.md](TASTE.md). The [architecture and compatibility matrix](docs/agent-integration.md) explain how to opt in from Claude Code, Codex and Antigravity. A standard [open-taste skill](.agents/skills/open-taste/SKILL.md) delegates to the same canonical content; the [Claude entry](.claude/skills/open-taste/SKILL.md) is equivalent. [Taste Pool schema](taste-pool/README.md), [case template](taste-pool/case-template.md) and [evaluation protocol](docs/evaluation.md) define how evidence will be collected and tested. No human-rated cases are published yet. The [knowledge layer](knowledge/README.md) now includes 12 source-inspired candidate methods distilled from the eight prior-art groups; they are not validated Taste Pool cases.
 
 Read the existing project rules first; install or invoke the skill only when appropriate. Taste guidance never overrides safety, consent, accessibility, product requirements or explicit user direction.
 
-繁中：從 [共通入口](AGENTS.md) 出發；[TASTE.md](TASTE.md) 是品味判斷核心，[跨平台架構](docs/agent-integration.md) 說明三家 Agent 如何接入，[案例規格](taste-pool/README.md) 與 [驗收流程](docs/evaluation.md) 說明如何證明改進。此版只是文件與可讀的工作流程，尚未蒐集真人評價或完成三平台實機測試。
+繁中：從 [共通入口](AGENTS.md) 出發；[TASTE.md](TASTE.md) 是品味判斷核心，[跨平台架構](docs/agent-integration.md) 說明三家 Agent 如何接入，[案例規格](taste-pool/README.md) 與 [驗收流程](docs/evaluation.md) 說明如何證明改進。[知識層](knowledge/README.md) 收錄從八項公開先例萃取的 12 種方法，並區分候選經驗與真人驗證案例。此版只是文件與可讀的工作流程，尚未蒐集真人評價或完成三平台實機測試。
 
 ## Mission
 

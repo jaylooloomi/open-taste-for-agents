@@ -10,6 +10,10 @@ Taste is the ability to select, refine and sometimes reject an option for the pe
 5. Compare alternatives against the same brief, not unrelated tasks. Revise the smallest meaningful part; do not overwrite work outside the scope.
 6. Ask the human to verify the result where it matters. Record outcome and uncertainty; do not promote hypotheses into validated rules.
 
+## Source-derived methods
+
+Consult [knowledge/README.md](knowledge/README.md) for relevant candidate methods, original sources, applicability, counterexamples and proposed tests. Treat them as hypotheses distinct from human-reviewed Taste Pool cases; read only the method file relevant to the task and identify method IDs in your report.
+
 ## Starting lenses (heuristics, not validated standards)
 | Domain | Examine | Avoid assuming | Counter-context |
 |---|---|---|---|

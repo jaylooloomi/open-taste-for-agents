@@ -9,6 +9,9 @@ CLAUDE.md                 # imports shared rules for Claude compatibility
 TASTE.md                  # canonical contextual judgment contract
 .agents/skills/open-taste/SKILL.md   # Codex + Antigravity entry
 .claude/skills/open-taste/SKILL.md   # Claude Code entry (same contents)
+knowledge/                # attributed candidate methods (not human-rated evidence)
+  README.md               # domain retrieval map
+  game.md, visual-design.md, writing.md, evidence.md
 taste-pool/
   README.md               # case specification and index
   case-template.md         # blank record, not evidence
