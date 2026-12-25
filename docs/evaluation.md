@@ -6,9 +6,10 @@ Before building a retrieval engine, compare a baseline agent with the same agent
 Games, visual design, writing. Select a narrow task per experiment and original or licensed artifacts. Keep development examples separated from held-out evaluation prompts and artifacts.
 
 ## Comparison
-- A: identical brief, target constraints and budget; no taste kit.
-- B: same brief plus a concise generic style/judgment note.
-- C: same brief plus the kit and a small relevant human-reviewed case (once available).
+- A (`control-no-kit`): identical brief, target constraints and budget; no taste kit.
+- B (`kit-with-taste`): same brief plus the kit. If no human-reviewed case exists, identify this as a methods-only run; when a relevant authorized case exists, record its ID and distinguish case-assisted runs from methods-only runs.
+- C (`control-short-note`, optional): same brief plus a concise generic style/judgment note, frozen before generation; no kit.
+- Use these stable semantic arm IDs in experiment manifests, independently of randomized participant-facing labels. Map evaluations back to artifact IDs, not presentation order. This mapping matches [docs/todo.md](todo.md).
 - Randomize presentation and hide method labels. Preserve equivalent time, model version, settings and revision scope. Do not use an unrelated brief as control.
 - Ask consenting real humans for A/B/tie/neither and their reasons, ideally through blind comparison. Model reviews may propose alternatives but do not replace independent people.
 - Record preference counts and ties, reviewer disagreement, rationale specificity, false generalization, accessibility/correctness regressions, and cost/time. Report actual denominators and uncertainty, not invented scores.
