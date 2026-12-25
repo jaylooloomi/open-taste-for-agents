@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunlit Channels — Garden Water Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="courtyard-app">
+    <header class="top-bar">
+      <div class="title-block">
+        <h1>Sunlit Channels</h1>
+        <p class="subtitle">Route the spring's fixed water supply to hydrate all three courtyard plants.</p>
+      </div>
+      <div class="controls-bar" role="group" aria-label="Puzzle actions">
+        <span class="move-counter" aria-live="off">
+          Moves: <strong id="move-count">0</strong>
+        </span>
+        <button id="undo-btn" type="button" class="btn btn--secondary" disabled aria-label="Undo last move (Z)">
+          <span class="btn-icon" aria-hidden="true">&#8630;</span>
+          Undo
+          <kbd>Z</kbd>
+        </button>
+        <button id="reset-btn" type="button" class="btn btn--primary" aria-label="Reset garden to start (R)">
+          <span class="btn-icon" aria-hidden="true">&#8634;</span>
+          Reset
+          <kbd>R</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-section" aria-label="Garden puzzle grid">
+        <div
+          id="win-banner"
+          class="win-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="win-banner__text">
+            <strong>Garden in Full Bloom!</strong>
+            <span id="win-summary">All three plants hydrated within the 9-drop budget.</span>
+          </div>
+          <button id="win-reset-btn" type="button" class="btn btn--bloom">Play Again</button>
+        </div>
+
+        <div
+          id="garden-grid"
+          class="garden-grid"
+          role="grid"
+          aria-label="Sunlit Channels 6 by 5 courtyard board"
+        ></div>
+
+        <div class="board-footnote">
+          <span><strong>Click / Tap</strong> or <kbd>Enter</kbd>/<kbd>Space</kbd> to rotate stone channels or toggle brass valves.</span>
+          <span><kbd>Arrows</kbd>/<kbd>WASD</kbd> move &middot; <kbd>Q</kbd> or <kbd>Shift+Click</kbd> rotate counter-clockwise.</span>
+        </div>
+      </section>
+
+      <aside class="hud-panel" aria-label="Water supply and garden status">
+        <section class="card budget-card" aria-labelledby="budget-heading">
+          <div class="card-header">
+            <h2 id="budget-heading">Spring Water Supply</h2>
+            <span id="budget-readout" class="budget-readout">3 / 9 drops</span>
+          </div>
+          <div
+            id="drop-meter"
+            class="drop-meter"
+            role="meter"
+            aria-label="Water drops used"
+            aria-valuemin="0"
+            aria-valuemax="9"
+            aria-valuenow="3"
+          ></div>
+          <p id="budget-status" class="budget-status">
+            Each flooded channel or open valve uses 1 drop.
+          </p>
+        </section>
+
+        <section class="card plants-card" aria-labelledby="plants-heading">
+          <div class="card-header">
+            <h2 id="plants-heading">Thirsty Plants</h2>
+            <span id="plants-readout" class="plants-readout">0 / 3 watered</span>
+          </div>
+          <ul id="plant-list" class="plant-list"></ul>
+        </section>
+
+        <section class="card legend-card" aria-labelledby="legend-heading">
+          <h2 id="legend-heading">Courtyard Guide</h2>
+          <ul class="legend-list">
+            <li>
+              <span class="swatch swatch--channel" aria-hidden="true"></span>
+              <span><strong>Stone Channel:</strong> Click to rotate 90&deg;.</span>
+            </li>
+            <li>
+              <span class="swatch swatch--valve" aria-hidden="true"></span>
+              <span><strong>Brass Valve:</strong> Click to open or shut flow.</span>
+            </li>
+            <li>
+              <span class="swatch swatch--hub" aria-hidden="true"></span>
+              <span><strong>4-Way Basin:</strong> Fixed stone junction.</span>
+            </li>
+            <li>
+              <span class="swatch swatch--low" aria-hidden="true"></span>
+              <span><strong>Low Pressure:</strong> Over 9 drops &mdash; trim leaks or shorten a branch.</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

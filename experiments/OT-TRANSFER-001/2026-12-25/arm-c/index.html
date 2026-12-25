@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunlit Channels — Garden Water Puzzle</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="garden-shell" aria-label="Sunlit Channels garden puzzle">
+    <header class="garden-header">
+      <div class="title-group">
+        <h1 class="garden-title">Sunlit Channels</h1>
+        <p class="garden-subtitle" id="level-subtitle">Morning Courtyard</p>
+      </div>
+      <nav class="level-tabs" aria-label="Garden beds">
+        <button type="button" class="level-tab" data-level="0" aria-pressed="true">I</button>
+        <button type="button" class="level-tab" data-level="1" aria-pressed="false">II</button>
+        <button type="button" class="level-tab" data-level="2" aria-pressed="false">III</button>
+      </nav>
+    </header>
+
+    <section class="hud-panel" aria-label="Water supply and plant hydration">
+      <div class="water-meter" id="water-meter">
+        <div class="water-meter-head">
+          <span class="meter-label">Water Supply</span>
+          <span class="meter-readout" id="water-readout">
+            <strong id="water-remaining">9</strong> drops left
+            <span class="meter-fraction" id="water-fraction">(0/9 used)</span>
+          </span>
+        </div>
+        <div class="droplet-bar" id="droplet-bar" role="img" aria-label="9 of 9 water drops remaining"></div>
+      </div>
+
+      <div class="plant-tracker" id="plant-tracker" aria-label="Plants status">
+        <!-- Populated by game.js -->
+      </div>
+    </section>
+
+    <section class="board-stage" aria-label="Garden grid">
+      <div class="courtyard-frame" id="courtyard-frame">
+        <div
+          id="garden-grid"
+          class="garden-grid"
+          role="grid"
+          aria-label="Sunlit Channels 6 by 5 garden grid"
+        ></div>
+      </div>
+    </section>
+
+    <section class="status-strip" id="status-strip" aria-live="polite" aria-atomic="true">
+      <p class="status-text" id="status-text">
+        Toggle channel tiles to route water from the spring to all three thirsty plants within budget.
+      </p>
+      <div class="win-actions" id="win-actions" hidden>
+        <button type="button" class="btn btn-primary" id="btn-next-level">Next Garden →</button>
+      </div>
+    </section>
+
+    <footer class="controls-bar" aria-label="Puzzle controls and key">
+      <div class="action-buttons">
+        <button type="button" class="btn btn-secondary" id="btn-undo" disabled aria-keyshortcuts="z">
+          <span class="btn-icon" aria-hidden="true">↶</span>
+          Undo <span class="kbd-hint">(Z)</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-reset" aria-keyshortcuts="r">
+          <span class="btn-icon" aria-hidden="true">↺</span>
+          Reset <span class="kbd-hint">(R)</span>
+        </button>
+        <span class="moves-pill" id="moves-pill" aria-label="Move count">Moves: 0</span>
+      </div>
+
+      <div class="legend" aria-label="Tile key">
+        <span class="legend-item"><span class="swatch swatch-spring" aria-hidden="true"></span>Spring</span>
+        <span class="legend-item"><span class="swatch swatch-water" aria-hidden="true"></span>Flowing (1 drop)</span>
+        <span class="legend-item"><span class="swatch swatch-valve" aria-hidden="true"></span>Sluice Valve</span>
+        <span class="legend-item"><span class="swatch swatch-fixed" aria-hidden="true"></span>Stone Aqueduct</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>

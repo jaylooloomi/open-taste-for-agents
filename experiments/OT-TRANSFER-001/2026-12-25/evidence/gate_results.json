@@ -1,0 +1,178 @@
+{
+  "arm-a": {
+    "self_test": {
+      "command": "node arm-a/test_puzzle.mjs",
+      "exit_code": 0,
+      "duration_s": 0.283,
+      "stdout_tail": [
+        "PASS: 1. Initial state invariants & immediate visible spring flow",
+        "PASS: 2. Full reversibility: rotate cycle, counter-clockwise, valve toggle, undo stack, and reset",
+        "PASS: 3. Partial hydration within budget hydrates connected plants without winning",
+        "PASS: 4. Over-budget traps show low pressure and block win even when all 3 plants are connected",
+        "PASS: 5. Optimal Solution A (9 drops via 4,3) and Optimal Solution B (9 drops via 5,2) both win cleanly",
+        "PASS: 6. Mathematical optimality proof: no valid 8-drop solution exists",
+        "PASS: 7. Browser API window.__GARDEN_PUZZLE__ is frozen, read-only, and syncs with DOM & keyboard",
+        "PASS: 8. Zero external assets, zero sound APIs, and zero timers",
+        "",
+        "Summary: 8/8 tests passed."
+      ],
+      "stderr": ""
+    },
+    "non_transfer_audit": {
+      "has_night_courier_terms": false,
+      "has_countdown_timer": false,
+      "has_external_http": false,
+      "has_audio_api": false
+    },
+    "browser_gate": {
+      "console_errors": [],
+      "page_errors": [],
+      "external_requests": [],
+      "has_api": true,
+      "clicked_changed_state": true,
+      "reset_restored_exact_state": true,
+      "body_bg": "rgba(0, 0, 0, 0)",
+      "desktop_scroll": [
+        1280,
+        720
+      ],
+      "desktop_client": [
+        1280,
+        720
+      ],
+      "mobile_scroll": [
+        390,
+        1090
+      ],
+      "mobile_client": [
+        390,
+        844
+      ],
+      "desktop_single_screen": true,
+      "mobile_single_screen": false,
+      "screenshots": {
+        "desktop": "evidence/arm-a-desktop-1280x720.png",
+        "mobile": "evidence/arm-a-mobile-390x844.png"
+      },
+      "gate_pass": true
+    },
+    "overall_pass": true
+  },
+  "arm-b": {
+    "self_test": {
+      "command": "node arm-b/test_puzzle.mjs",
+      "exit_code": 0,
+      "duration_s": 0.131,
+      "stdout_tail": [
+        "PASS: Initial state is alive, within budget, non-winning, and has no timer",
+        "PASS: Pre-commitment preview matches exact post-toggle board state for all 8 controls",
+        "PASS: All moves are 100% reversible via toggle, undo, and reset",
+        "PASS: All 3 distinct winning routes hydrate all 3 plants within the 13-drop supply",
+        "PASS: Exceeding 13-drop supply causes low pressure and prevents winning even if all 3 plants are reached",
+        "PASS: Exhaustive 256-state audit confirms zero dead controls and 3 distinct winning topologies",
+        "PASS: HTML/CSS/JS have zero external assets, zero timers/hazards, and define read-only window.__GARDEN_PUZZLE__",
+        "",
+        "Summary: 7 passed, 0 failed."
+      ],
+      "stderr": ""
+    },
+    "non_transfer_audit": {
+      "has_night_courier_terms": false,
+      "has_countdown_timer": false,
+      "has_external_http": false,
+      "has_audio_api": false
+    },
+    "browser_gate": {
+      "console_errors": [],
+      "page_errors": [],
+      "external_requests": [],
+      "has_api": true,
+      "clicked_changed_state": true,
+      "reset_restored_exact_state": true,
+      "body_bg": "rgba(0, 0, 0, 0)",
+      "desktop_scroll": [
+        1280,
+        720
+      ],
+      "desktop_client": [
+        1280,
+        720
+      ],
+      "mobile_scroll": [
+        390,
+        844
+      ],
+      "mobile_client": [
+        390,
+        844
+      ],
+      "desktop_single_screen": true,
+      "mobile_single_screen": true,
+      "screenshots": {
+        "desktop": "evidence/arm-b-desktop-1280x720.png",
+        "mobile": "evidence/arm-b-mobile-390x844.png"
+      },
+      "gate_pass": true
+    },
+    "overall_pass": true
+  },
+  "arm-c": {
+    "self_test": {
+      "command": "node arm-c/test_puzzle.mjs",
+      "exit_code": 0,
+      "duration_s": 0.113,
+      "stdout_tail": [
+        "  PASS  Plants act as drinking basins and do not conduct water through themselves",
+        "  PASS  Level 1 (Morning Courtyard) solves cleanly within 9-drop budget and rejects over-budget win",
+        "  PASS  Level 2 (Sluice Terrace) fixed aqueducts cascade and closing open spill valve wins at 10/10",
+        "  PASS  Level 3 (Sunlit Cloister) supports both distinct 9-drop optimal solutions",
+        "  PASS  Non-toggleable tiles ignore clicks and preserve moveCount / undo stack",
+        "  PASS  Every move is cleanly reversible via undo and reset",
+        "  PASS  getState() snapshots are deeply frozen and read-only",
+        "  PASS  Browser mount exposes strictly read-only window.__GARDEN_PUZZLE__ with getState() and reset()",
+        "",
+        "Summary: 11 passed, 0 failed."
+      ],
+      "stderr": ""
+    },
+    "non_transfer_audit": {
+      "has_night_courier_terms": false,
+      "has_countdown_timer": false,
+      "has_external_http": false,
+      "has_audio_api": false
+    },
+    "browser_gate": {
+      "console_errors": [],
+      "page_errors": [],
+      "external_requests": [],
+      "has_api": true,
+      "clicked_changed_state": true,
+      "reset_restored_exact_state": false,
+      "body_bg": "rgba(0, 0, 0, 0)",
+      "desktop_scroll": [
+        1280,
+        720
+      ],
+      "desktop_client": [
+        1280,
+        720
+      ],
+      "mobile_scroll": [
+        390,
+        844
+      ],
+      "mobile_client": [
+        390,
+        844
+      ],
+      "desktop_single_screen": true,
+      "mobile_single_screen": true,
+      "screenshots": {
+        "desktop": "evidence/arm-c-desktop-1280x720.png",
+        "mobile": "evidence/arm-c-mobile-390x844.png"
+      },
+      "gate_pass": false
+    },
+    "overall_pass": false
+  }
+}

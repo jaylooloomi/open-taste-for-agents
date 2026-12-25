@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Night Courier</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud" aria-label="Game status">
+      <div class="hud-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Night Courier</h1>
+      </div>
+
+      <div class="hud-parcels" aria-label="Parcels delivered">
+        <span class="hud-label">Parcels</span>
+        <div class="parcel-pips" id="parcel-pips">
+          <span class="parcel-pip" data-parcel="1" aria-hidden="true">1</span>
+          <span class="parcel-pip" data-parcel="2" aria-hidden="true">2</span>
+          <span class="parcel-pip" data-parcel="3" aria-hidden="true">3</span>
+        </div>
+        <span class="hud-count" id="parcel-count">0/3</span>
+      </div>
+
+      <div class="hud-objective" id="objective-pill">
+        <span class="objective-dot" id="objective-dot" aria-hidden="true"></span>
+        <span id="objective-text">Deliver #1 &rarr; Lantern Bakery</span>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-status-badge" id="delay-badge" hidden>SLOWED</div>
+        <div class="hud-timer" id="timer-display" aria-label="Time remaining">01:30.0</div>
+        <button type="button" class="btn-restart-hud" id="hud-restart-btn" aria-label="Restart round">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="canvas-frame" id="canvas-frame">
+        <canvas id="game-canvas" width="805" height="525" aria-label="Night Courier town map"></canvas>
+
+        <!-- Compact Start Overlay -->
+        <section class="overlay" id="start-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+          <div class="overlay-card">
+            <p class="overlay-kicker">90-Second Night Shift</p>
+            <h2 id="start-title">Night Courier</h2>
+            <p class="overlay-desc">
+              Deliver <strong>3 parcels</strong> across town before the clock hits zero.
+              Reload at the West <strong>Post Depot</strong> between drops.
+            </p>
+            <div class="route-legend">
+              <div class="legend-item">
+                <span class="legend-swatch swatch-safe" aria-hidden="true"></span>
+                <div>
+                  <strong>Safe Blvd (Outer Loop)</strong>
+                  <span>Longer, well-lit, always clear.</span>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch swatch-shortcut" aria-hidden="true"></span>
+                <div>
+                  <strong>Shortcut Alley (Center)</strong>
+                  <span>Faster, with changing gates &amp; steam vents. Watch the signals!</span>
+                </div>
+              </div>
+            </div>
+            <div class="overlay-actions">
+              <button type="button" class="btn-primary" id="start-btn">Start Shift</button>
+            </div>
+            <p class="overlay-hint">Use <strong>Arrow Keys / WASD</strong> or the on-screen D-pad &middot; Press <strong>R</strong> to restart</p>
+          </div>
+        </section>
+
+        <!-- Win / Loss Overlay -->
+        <section class="overlay" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="result-kicker">Shift Complete</p>
+            <h2 id="result-title">All Parcels Delivered!</h2>
+            <p class="overlay-desc" id="result-summary">You beat the night clock.</p>
+            <dl class="result-stats">
+              <div class="stat-box">
+                <dt>Parcels</dt>
+                <dd id="stat-parcels">3 / 3</dd>
+              </div>
+              <div class="stat-box">
+                <dt>Time Left</dt>
+                <dd id="stat-time">00:00.0</dd>
+              </div>
+              <div class="stat-box">
+                <dt>Obstacle Delays</dt>
+                <dd id="stat-delays">0</dd>
+              </div>
+              <div class="stat-box">
+                <dt>Shortcut Share</dt>
+                <dd id="stat-route">0%</dd>
+              </div>
+            </dl>
+            <div class="overlay-actions">
+              <button type="button" class="btn-primary" id="result-restart-btn">Play Again</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="controls-bar" aria-label="Touch and keyboard controls">
+      <div class="legend-strip" aria-hidden="true">
+        <span><i class="dot dot-clear"></i>Clear</span>
+        <span><i class="dot dot-warn"></i>Shifting</span>
+        <span><i class="dot dot-active"></i>Delay Hazard</span>
+        <span class="sep">|</span>
+        <span>Keys: Arrows / WASD &middot; R Restart</span>
+      </div>
+
+      <div class="dpad" role="group" aria-label="Directional controls">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up" aria-pressed="false">
+          <span aria-hidden="true">&#9650;</span>
+        </button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left" aria-pressed="false">
+          <span aria-hidden="true">&#9664;</span>
+        </button>
+        <div class="dpad-center" aria-hidden="true"></div>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right" aria-pressed="false">
+          <span aria-hidden="true">&#9654;</span>
+        </button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down" aria-pressed="false">
+          <span aria-hidden="true">&#9660;</span>
+        </button>
+      </div>
+    </footer>
+
+    <div class="sr-only" id="live-announcer" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

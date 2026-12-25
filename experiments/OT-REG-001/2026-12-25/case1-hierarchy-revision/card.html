@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lin Studio — Contact Card (Case 1: Hierarchy Revision)</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --ink: #1F2421;
+      --accent: #B85D3B;
+      --hairline: #E4DDD2;
+      --surface: #F1ECE3;
+      /* Derived muted ink tones on --paper: 7.41:1 (secondary) and 5.29:1 (muted), both WCAG AA >= 4.5:1 */
+      --ink-secondary: rgba(31, 36, 33, 0.78);
+      --ink-muted: rgba(31, 36, 33, 0.68);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    /* Tier 1 & 2: Clear identity lockup — Name leads, Role & Studio support cleanly */
+    .identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .name {
+      margin: 0 0 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .role {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .studio {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+    /* Tier 3: Primary contact actions surfaced immediately after identity */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .action-link, .copy-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      border-radius: 6px;
+      padding: 10px 14px;
+      min-height: 44px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .action-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+    }
+    .action-primary:hover {
+      border-color: var(--accent);
+    }
+    .copy-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+    }
+    .copy-btn:hover {
+      background: var(--paper);
+    }
+    .action-link:focus-visible,
+    .copy-btn:focus-visible,
+    .portfolio-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .status {
+      margin: 8px 0 0;
+      min-height: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--hairline);
+      margin: 8px 0 14px;
+    }
+    /* Tier 4: Quiet secondary metadata and portfolio link */
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+    .portfolio-row {
+      margin-top: 4px;
+    }
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .portfolio-link:hover {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" data-card-variant="case1-hierarchy-revision">
+    <header class="identity">
+      <h1 class="name">Mei-Ling Lin</h1>
+      <p class="role">Architectural Lighting Designer</p>
+      <p class="studio">Lin Daylight Studio</p>
+    </header>
+
+    <section class="actions" aria-label="Primary contact actions">
+      <a class="action-link action-primary" href="mailto:meiling@lindaylight.example">meiling@lindaylight.example</a>
+      <button type="button" class="copy-btn" id="copyEmailBtn">Copy email</button>
+    </section>
+    <p class="status" id="copyStatus" aria-live="polite"></p>
+
+    <hr class="divider" />
+
+    <footer class="meta-block" aria-label="Studio locations, hours, and website">
+      <p class="meta">Taipei &amp; Kyoto · Studio visits by appointment</p>
+      <p class="meta">Mon–Fri, 10:00–18:00 CST</p>
+      <div class="portfolio-row">
+        <a class="portfolio-link" href="https://lindaylight.example" rel="noopener">lindaylight.example</a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const btn = document.getElementById('copyEmailBtn');
+    const status = document.getElementById('copyStatus');
+    btn.addEventListener('click', () => {
+      const email = 'meiling@lindaylight.example';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      status.textContent = 'Copied: ' + email;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "experiment_id": "OT-TRANSFER-001",
+  "run_label": "synthetic-transfer-check-1",
+  "evidence_disclaimer": "SYNTHETIC TRANSFER CHECK ONLY — no human-confirmed Night Courier comparison exists yet; tests transfer of a draft reasoning pattern + Open Taste candidate methods, NOT learned human taste.",
+  "date": "2026-12-25",
+  "base_commit": "cafa60f",
+  "host": "Cloud Antigravity (Linux VM, Ubuntu 24.04)",
+  "model": "inherit (identical across Arms A, B, C, and Counter-Context)",
+  "frozen_candidate_pattern": {
+    "id": "PATTERN-TRANSFER-DRAFT-001",
+    "status": "candidate (synthetic, unvalidated by humans)",
+    "reasoning": "Make each player decision point legible before commitment by showing clear cause-and-effect consequences directly on the board, keep choices meaningfully distinct (no dominated trivial route), avoid dead/wasted actions, and pair every state change with immediate visible feedback — adapting tone, pace, and visuals to the new domain rather than copying prior surface style or mechanics.",
+    "explicit_non_transfer": [
+      "No countdown timer or real-time urgency",
+      "No dark night/neon courier palette",
+      "No patrolling sweepers, cycling road gates, or parcel-delivery mechanics",
+      "No copied code or map layouts from OT-FUN-001"
+    ]
+  },
+  "held_out_brief": "Build an original one-screen turn-based garden puzzle called Sunlit Channels where a player must route a fixed water supply from a spring to three thirsty plants using reversible channel tiles or valves; all choices are reversible (undo/toggle/reset), with no timer, no urgency hazards, and no copied Night Courier mechanics, dark palette, or assets. Use keyboard and accessible mouse/touch controls, clear visual feedback showing water flow and plant hydration, a win state when all three plants are watered within the fixed water budget, and a reset button. Pure HTML/CSS/JS, zero external assets/backend/sound, plus automated tests (test_puzzle.mjs) and DESIGN.md.",
+  "arm_c_concise_note": "Keep the sunlit garden calm and immediately readable: show remaining water budget and live flow paths clearly after every toggle, make every move effortlessly reversible, and ensure clean single-screen fit on both desktop and mobile.",
+  "counter_context_brief": "Design Step 1 of a first-time orientation tutorial for a 70-year-old first-time tablet user learning how to open and reply to a single family photo message. Goal: calm confidence and orientation without cognitive overwhelm."
+}

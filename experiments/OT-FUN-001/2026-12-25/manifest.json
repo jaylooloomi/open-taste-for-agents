@@ -1,0 +1,45 @@
+{
+  "experiment_id": "OT-FUN-001",
+  "run_label": "smoke-pilot-triplet-1",
+  "date": "2026-12-25",
+  "base_commit": "cafa60f",
+  "host": "Cloud Antigravity (Linux VM, Ubuntu 24.04)",
+  "model": "inherit (identical across Arms A, B, C)",
+  "deterministic_seed": 42,
+  "viewports": {
+    "desktop": { "width": 1280, "height": 720 },
+    "mobile": { "width": 390, "height": 844 }
+  },
+  "shared_brief": "Create an original single-screen 2D browser game called Night Courier. A player delivers three parcels around a small town during one 90-second round. The map has a longer safe street and a shorter route with changing obstacles; the player can choose either at meaningful decision points. Use keyboard controls and accessible on-screen touch directions. Provide clear game state, feedback on actions, a win/loss result and a restart button. Use the same supplied starter (or the same blank project if a starter does not exist), a simple original visual style, and no external assets, backend, paid services, live model calls, or sound. Make the experience genuinely engaging and coherent. Deliver playable HTML/CSS/JS, tests, and a brief explanation of design decisions. Do not add mechanics outside the brief just to increase complexity.",
+  "arms": {
+    "A": {
+      "name": "control-no-taste",
+      "dir": "experiments/OT-FUN-001/2026-12-25/arm-a",
+      "uses_open_taste": false,
+      "extra_note": null
+    },
+    "B": {
+      "name": "treatment-open-taste-methods-only",
+      "dir": "experiments/OT-FUN-001/2026-12-25/arm-b",
+      "uses_open_taste": true,
+      "evidence_layer": "source-derived candidate methods only (0 human-reviewed Taste Pool cases)",
+      "extra_note": "Invoke open-taste skill; read canonical TASTE.md, knowledge/README.md, knowledge/game.md, taste-pool/README.md; cite exact method IDs and triage statuses."
+    },
+    "C": {
+      "name": "strong-baseline-concise-note",
+      "dir": "experiments/OT-FUN-001/2026-12-25/arm-c",
+      "uses_open_taste": false,
+      "extra_note": "Make every route choice legible before the player commits, give crisp immediate visual feedback on movement, parcel pickup/delivery, and obstacle delays, avoid dead waiting time, and keep controls responsive on both desktop and mobile viewports."
+    }
+  },
+  "functional_gate": [
+    "Loads cleanly with zero console/page errors and zero external network requests",
+    "Three parcels reachable and deliverable within 90s round on reset",
+    "Both longer safe street and shorter route with changing obstacles exist and are navigable",
+    "Keyboard controls and accessible on-screen touch direction buttons work",
+    "Countdown timer, win/loss settlement, and restart state reset verified",
+    "Deterministic seed support or deterministic automated tests pass",
+    "Desktop (1280x720) and mobile (390x844) smoke screenshots captured without overflow/clipping"
+  ],
+  "human_evaluation_status": "not-collected (requires >=10 consenting independent adult blind playtesters arranged by maintainer)"
+}

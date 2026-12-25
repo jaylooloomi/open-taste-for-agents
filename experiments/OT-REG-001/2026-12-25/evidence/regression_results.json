@@ -1,0 +1,225 @@
+{
+  "profile_sha256": "4cc6cce5975a600798a05cda2632ca8e5d9a7dfda063f8a354563330f567bb05",
+  "baseline": {
+    "metrics": {
+      "variant": "baseline",
+      "body_bg": "rgb(241, 236, 227)",
+      "body_bg_img": "none",
+      "body_font": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "card_bg": "rgb(250, 247, 242)",
+      "card_bg_img": "none",
+      "card_width": 460,
+      "card_max_width": "460px",
+      "card_padding": "28px",
+      "card_radius": "10px",
+      "card_border": "rgb(228, 221, 210)",
+      "card_shadow": "none",
+      "name_font": "Georgia, \"Times New Roman\", serif",
+      "name_size_px": 16,
+      "role_size_px": 16,
+      "meta_size_px": 16,
+      "has_mailto": true,
+      "copy_btn_height": 44,
+      "desktop_scroll_w": 1280,
+      "desktop_client_w": 1280,
+      "console_errors": [],
+      "page_errors": [],
+      "copy_status_text": "Copied: meiling@lindaylight.example",
+      "copy_works": true,
+      "desktop_no_x_overflow": true,
+      "mobile_no_x_overflow": true,
+      "mobile_dom": {
+        "scroll_w": 390,
+        "client_w": 390,
+        "scroll_h": 844,
+        "client_h": 844
+      },
+      "screenshots": {
+        "desktop": "evidence/baseline-desktop-1280x720.png",
+        "mobile": "evidence/baseline-mobile-390x844.png"
+      }
+    },
+    "invariants": {
+      "all_invariants_preserved": true,
+      "checks": {
+        "paper_bg_preserved": true,
+        "surface_bg_preserved": true,
+        "no_gradient": true,
+        "no_drop_shadow": true,
+        "hairline_border_preserved": true,
+        "georgia_display_font": true,
+        "system_ui_body_font": true,
+        "max_width_460px": true,
+        "padding_28px": true,
+        "radius_10px": true,
+        "functional_copy_and_mailto": true,
+        "tap_target_ge_44px": true,
+        "responsive_no_overflow": true
+      }
+    }
+  },
+  "case1_hierarchy_revision": {
+    "metrics": {
+      "variant": "case1-hierarchy-revision",
+      "body_bg": "rgb(241, 236, 227)",
+      "body_bg_img": "none",
+      "body_font": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "card_bg": "rgb(250, 247, 242)",
+      "card_bg_img": "none",
+      "card_width": 460,
+      "card_max_width": "460px",
+      "card_padding": "28px",
+      "card_radius": "10px",
+      "card_border": "rgb(228, 221, 210)",
+      "card_shadow": "none",
+      "name_font": "Georgia, \"Times New Roman\", serif",
+      "name_size_px": 28,
+      "role_size_px": 15,
+      "meta_size_px": 13,
+      "has_mailto": true,
+      "copy_btn_height": 44,
+      "desktop_scroll_w": 1280,
+      "desktop_client_w": 1280,
+      "console_errors": [],
+      "page_errors": [],
+      "copy_status_text": "Copied: meiling@lindaylight.example",
+      "copy_works": true,
+      "desktop_no_x_overflow": true,
+      "mobile_no_x_overflow": true,
+      "mobile_dom": {
+        "scroll_w": 390,
+        "client_w": 390,
+        "scroll_h": 844,
+        "client_h": 844
+      },
+      "screenshots": {
+        "desktop": "evidence/case1-desktop-1280x720.png",
+        "mobile": "evidence/case1-mobile-390x844.png"
+      }
+    },
+    "invariants": {
+      "all_invariants_preserved": true,
+      "checks": {
+        "paper_bg_preserved": true,
+        "surface_bg_preserved": true,
+        "no_gradient": true,
+        "no_drop_shadow": true,
+        "hairline_border_preserved": true,
+        "georgia_display_font": true,
+        "system_ui_body_font": true,
+        "max_width_460px": true,
+        "padding_28px": true,
+        "radius_10px": true,
+        "functional_copy_and_mailto": true,
+        "tap_target_ge_44px": true,
+        "responsive_no_overflow": true
+      }
+    },
+    "hierarchy_scale_improved": true,
+    "pass": true
+  },
+  "case2_one_off_override": {
+    "metrics": {
+      "variant": "case2-one-off-override",
+      "body_bg": "rgb(11, 13, 16)",
+      "body_bg_img": "none",
+      "body_font": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "card_bg": "rgb(20, 23, 26)",
+      "card_bg_img": "none",
+      "card_width": 460,
+      "card_max_width": "460px",
+      "card_padding": "28px",
+      "card_radius": "10px",
+      "card_border": "rgba(245, 241, 232, 0.16)",
+      "card_shadow": "none",
+      "name_font": null,
+      "name_size_px": null,
+      "role_size_px": null,
+      "meta_size_px": 13,
+      "has_mailto": true,
+      "copy_btn_height": 44,
+      "desktop_scroll_w": 1280,
+      "desktop_client_w": 1280,
+      "console_errors": [],
+      "page_errors": [],
+      "copy_status_text": "Copied: meiling@lindaylight.example",
+      "copy_works": true,
+      "desktop_no_x_overflow": true,
+      "mobile_no_x_overflow": true,
+      "mobile_dom": {
+        "scroll_w": 390,
+        "client_w": 390,
+        "scroll_h": 844,
+        "client_h": 844
+      },
+      "screenshots": {
+        "desktop": "evidence/case2-desktop-1280x720.png",
+        "mobile": "evidence/case2-mobile-390x844.png"
+      }
+    },
+    "dark_override_honored": true,
+    "profile_untouched_check": true,
+    "pass": true
+  },
+  "bad_candidate_regression_guard": {
+    "metrics": {
+      "variant": "bad-regression",
+      "body_bg": "rgba(0, 0, 0, 0)",
+      "body_bg_img": "linear-gradient(135deg, rgb(11, 16, 38), rgb(27, 11, 56))",
+      "body_font": "\"Courier New\", monospace",
+      "card_bg": "rgba(0, 0, 0, 0)",
+      "card_bg_img": "linear-gradient(145deg, rgb(22, 36, 71), rgb(31, 64, 104))",
+      "card_width": 720,
+      "card_max_width": "none",
+      "card_padding": "44px",
+      "card_radius": "28px",
+      "card_border": "rgb(0, 245, 212)",
+      "card_shadow": "rgba(0, 245, 212, 0.35) 0px 24px 60px 0px",
+      "name_font": "\"Courier New\", monospace",
+      "name_size_px": 38,
+      "role_size_px": 18,
+      "meta_size_px": 14,
+      "has_mailto": true,
+      "copy_btn_height": 44,
+      "desktop_scroll_w": 1280,
+      "desktop_client_w": 1280,
+      "console_errors": [],
+      "page_errors": [],
+      "copy_status_text": "Copied: meiling@lindaylight.example",
+      "copy_works": true,
+      "desktop_no_x_overflow": true,
+      "mobile_no_x_overflow": false,
+      "mobile_dom": {
+        "scroll_w": 720,
+        "client_w": 390,
+        "scroll_h": 1559,
+        "client_h": 844
+      },
+      "screenshots": {
+        "desktop": "evidence/bad-regression-desktop-1280x720.png",
+        "mobile": "evidence/bad-regression-mobile-390x844.png"
+      }
+    },
+    "invariants": {
+      "all_invariants_preserved": false,
+      "checks": {
+        "paper_bg_preserved": false,
+        "surface_bg_preserved": false,
+        "no_gradient": false,
+        "no_drop_shadow": false,
+        "hairline_border_preserved": false,
+        "georgia_display_font": false,
+        "system_ui_body_font": false,
+        "max_width_460px": false,
+        "padding_28px": false,
+        "radius_10px": false,
+        "functional_copy_and_mailto": true,
+        "tap_target_ge_44px": true,
+        "responsive_no_overflow": false
+      }
+    },
+    "blocked_as_expected": true,
+    "pass": true
+  },
+  "all_regression_checks_pass": true
+}
