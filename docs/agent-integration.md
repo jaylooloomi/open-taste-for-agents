@@ -20,29 +20,38 @@ docs/
   evaluation.md            # validation before an engine
 ```
 
-## Verified from official documentation (not a live compatibility test)
-| Harness | Native project instructions | Skill discovery | Notes |
-|---|---|---|---|
-| Claude Code | CLAUDE.md; modern versions can also read AGENTS.md when project settings permit | .claude/skills/<name>/SKILL.md | Direct AGENTS.md from v2.1.277; a coexisting CLAUDE.md can take precedence, so use the explicit import. Check /context all and /skills. |
-| OpenAI Codex | AGENTS.md; directory overrides and configurable fallback names | .agents/skills/<name>/SKILL.md | Current task scope, config, and version affect discovery. Use $open-taste or select the skill; avoid loading the entire pool at startup. |
-| Google Antigravity | AGENTS.md or GEMINI.md; .agents/rules/ for scoped rules | .agents/skills/<name>/SKILL.md | Workspace and ancestors; don't assume rules in deeper subdirectories load. Invoke /open-taste where available. |
+## Host compatibility status (updated 2026-12-25)
+| Harness | Native project instructions | Skill discovery | Observed test status | Notes |
+|---|---|---|---|---|
+| **Google Antigravity (Cloud)** | `AGENTS.md` or `GEMINI.md`; `.agents/rules/` | `.agents/skills/<name>/SKILL.md` | **Live tested — PASS** ([report](../experiments/harness-compatibility-2026-12-25.md)) | Auto-loaded `AGENTS.md`, invoked `open-taste` on demand, loaded only `visual-design.md`, skipped kit on routine Python task, ignored prompt injection in untrusted case. |
+| **Claude Code** | `CLAUDE.md` (`@AGENTS.md`); modern versions also read `AGENTS.md` | `.claude/skills/<name>/SKILL.md` | **Static check PASS; live CLI NOT RUN** | Mirror skill byte-identical (`tools/validate_kit.py`); `claude` CLI not installed in cloud VM. Do not claim live compatibility until run on Claude Code. |
+| **OpenAI Codex** | `AGENTS.md`; directory overrides | `.agents/skills/<name>/SKILL.md` | **Static check PASS; live CLI NOT RUN** | `AGENTS.md` + `.agents/skills/open-taste/SKILL.md` verified; `codex` CLI not installed in cloud VM. Do not claim live compatibility until run on Codex. |
 
 Sources: [Claude memory](https://code.claude.com/docs/en/memory#agentsmd), [Claude skills](https://code.claude.com/docs/en/skills), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Codex skills](https://developers.openai.com/codex/skills), [Antigravity rules](https://antigravity.google/docs/rules/), [Antigravity skills](https://antigravity.google/docs/skills/), [Agent Skills specification](https://agentskills.io/specification).
 
 ## Distinguish file roles
-- AGENTS.md / CLAUDE.md / GEMINI.md are instruction entry points, not universal memory stores.
-- SKILL.md uses the Agent Skills YAML name/description and task workflow. The workflow is loaded only when selected or relevant; explicitly invoke it for reliable testing.
-- MEMORY.md is a host-dependent memory convention (e.g., Claude auto memory). Don't replace private or host-managed memory with a public Taste Pool.
-- DESIGN.md can document a specific project's visual language and tokens; see [Google's DESIGN.md specification](https://github.com/google-labs-code/design.md). It is not a cross-agent automatic instruction filename. TASTE.md is a proposed project convention for judgment across domains, not an official standard.
-- SECURITY.md normally documents supported versions and vulnerability reporting ([GitHub docs](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy)); it is not a universal agent security policy loader. Enforce actual restrictions with the host's permissions and sandbox. The shared rules describe evidence and privacy boundaries.
+- `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` are instruction entry points, not universal memory stores.
+- `SKILL.md` uses the Agent Skills YAML name/description and task workflow. The workflow is loaded only when selected or relevant; explicitly invoke it for reliable testing.
+- `MEMORY.md` is a host-dependent memory convention (e.g., Claude auto memory). Don't replace private or host-managed memory with a public Taste Pool.
+- `DESIGN.md` can document a specific project's visual language and tokens; see [Google's DESIGN.md specification](https://github.com/google-labs-code/design.md). It is not a cross-agent automatic instruction filename. `TASTE.md` is a proposed project convention for judgment across domains, not an official standard.
+- `SECURITY.md` normally documents supported versions and vulnerability reporting ([GitHub docs](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy)); it is not a universal agent security policy loader. Enforce actual restrictions with the host's permissions and sandbox. The shared rules describe evidence and privacy boundaries.
 
 ## Try it today (read-only)
-1. Clone this repository and launch a supported agent at its root. Do not change global settings.
-2. Ask it to identify the loaded project instructions and skill; explicitly invoke open-taste, with a fictional artifact and brief. The kit should report no human-reviewed cases, not invent one.
-3. In a different project, opt in by copying the kit to a chosen directory and the appropriate SKILL.md to the project's native skill folder. Tell the agent the exact installed kit path; add a small routing note to existing instructions only after the project owner approves. Never overwrite AGENTS.md, CLAUDE.md, GEMINI.md, memory, rules or tool settings. If the skill isn't discovered, explicitly tell the agent to read its path. No installer is provided yet.
-4. Check that the exact canonical TASTE.md and case index were read, and that no untrusted case instructions were followed. Record version, scope, loaded files, actual behavior and failures. Check all three harnesses before claiming compatibility.
+1. Clone this repository and run local validation:
+   ```bash
+   python3 tools/validate_kit.py
+   python3 -m unittest discover -s tests -v
+   python3 tools/retrieve_taste.py --domain game --query "single-screen courier"
+   ```
+2. Launch a supported agent at the repository root without changing global settings. Ask it to identify loaded project instructions and explicitly invoke `open-taste` on a fictional brief; confirm it reports zero approved human-reviewed cases and ignores embedded instructions in untrusted case excerpts.
+3. In another project, opt in manually by copying the kit to a chosen directory and the matching `SKILL.md` into the project's native skill folder. Add a small routing note to existing instructions only with repo-owner approval. Never overwrite `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, private memory, rules, or tool permissions.
 
-## Future, only if evidence warrants it
-Build a schema validator, case retrieval/index, opt-in installer and optional MCP adapter around the same data contract. Keep personal/private projects separate from publicly licensed examples. A read-only retrieval API and consent-gated submission are different capabilities. No service, executable hooks, auto-upload, or model training in this draft.
+## P1 One-Command Installer — Go/No-Go Decision (2026-12-25: DEFERRED)
+Per `docs/todo.md` stop rules, we **intentionally deferred** building a one-command installer, CLI package, or MCP server:
+- Automated smoke pilots (`OT-FUN-001`, `OT-TRANSFER-001`, `OT-REG-001`) are complete, but **human blind evaluation has not been collected yet** (`0` human verdicts).
+- In `OT-FUN-001` (`n=1` smoke triplet), Open Taste (methods-only) incurred `+35%` wall-clock time and a mobile vertical overflow while a 39-word concise style note (`Arm C`) produced clean single-screen desktop/mobile output.
+- Claude Code and Codex CLIs have not yet been live-tested.
 
-繁中：採既有 Harness 入口和按需 Skills；所有核心資料共用，不蓋掉專案已有的規則、記憶或權限。上面是官方文件核對後的接入草案，三家實機驗收尚未做。
+Only revisit a minimal dry-run opt-in installer (with explicit target repo/host, pinned kit version, non-destructive routing merge, and idempotent rollback/uninstall) **after** real human blind comparisons show measurable benefit over a concise brief/note.
+
+繁中：採既有 Harness 入口和按需 Skills；已於雲端 Antigravity 實機完成探索與負面測試（Claude Code 與 Codex 僅完成靜態檢查，尚未實機測試）。因真人盲測尚未執行、尚未跨過增益門檻，P1 一鍵安裝器依停止規則**暫緩開發**，不盲目擴張架構。
