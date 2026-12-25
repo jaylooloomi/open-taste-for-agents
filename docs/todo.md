@@ -90,8 +90,44 @@ Save the experiment manifest, prompts, original artifacts, results and reproduci
 - [ ] Evaluate visual design and writing later with independent, equivalently controlled comparisons. Expand beyond the initial three domains only when real evaluation is possible.
 - [ ] Decide whether indexing, automatic retrieval, CLI or MCP are warranted. Keep source attribution, human consent and scope in the architecture; do not build an engine merely to increase feature count.
 
+## Milestone 5 — turn taste into a reusable judgment capability
+
+> Product core: an agent should learn **why a creation is better for a specific human and context**, retain that reason under the appropriate scope, and transfer it to a new context without sacrificing the parts that already work. It must be able to decide not to change anything.
+
+### P0. Source and decision triage
+- [ ] For each source/method, mark `candidate` (worth trying), `needs-evidence` (ambiguous or unsupported), `accepted-in-context` (observed improvement within stated scope), or `rejected` (unsupported, redundant, contraindicated, or licensing issue). Store decision reason and source. Do not silently promote a public claim to accepted.
+- [ ] Before creating or revising an artifact, have the agent explicitly name goal, audience, desired feeling, and constraints. After inspecting the artifact, produce a short decision record: **Keep / Change / Remove / Why / Alternative / How to verify**. Identifying a strength and leaving it intact is as valuable as adding a feature.
+- [ ] Inspect the corresponding actual rendered, playable, or readable artifact; no invented claims. Return "no change recommended" when evidence does not support a revision. Compare against a plain-language critique generated without Taste.
+
+### P0. Capture human corrections as experience
+- [ ] Define a lightweight correction entry: original version, exact requested correction (or consented paraphrase), revised version, human-confirmed rationale, context, counter-context, severity, and confirmation status. Keep original and revised versions linked.
+- [ ] After a real review, identify whether the person expressed a one-off request, a recurring personal preference, a project-specific preference, or a potential domain principle. Ask only for genuinely missing reasoning/consent; respect "don't remember" and corrections/withdrawal.
+- [ ] Test with synthetic corrections first: one-time request should not become global policy; contradictory context-specific corrections must coexist; withdrawn or private records never appear in public retrieval. Verify human-confirmed corrections remain distinct from AI-inferred hypotheses. No publishing actual user feedback without explicit permission and rights.
+
+### P0. Cross-context transfer benchmark: OT-TRANSFER-001
+- [ ] Freeze a candidate reasoning pattern from an actual, approved Night Courier comparison, not the visible style, old code, map, specific mechanic, or winning artifact. If no human-confirmed comparison exists, test the draft method separately and label it a synthetic transfer check, not learned human taste.
+- [ ] Held-out brief: build an original one-screen turn-based garden puzzle where a player must route a fixed water supply to three plants; choices are reversible, no timer, no copied Courier mechanics or assets. Equal starting state and agent/model/budgets; A receives brief only, B gets the scoped pattern plus kit, C optional concise generic note. Blind human comparison and functional acceptance as in OT-FUN-001.
+- [ ] Evaluate whether the agent preserved the transferable reason (e.g., consequential choice and legible feedback) while adapting to a calm puzzle, rather than copying the Courier's urgency and route hazards. Record case/method IDs used, exact adaptations, counterexamples, resources and real player verdicts.
+- [ ] Add a deliberate counter-context: a novice tutorial whose goal is orientation, where an immediate meaningful trade-off may overwhelm the user. Test whether the agent narrows or declines the method rather than applying it universally.
+- [ ] If transfer does not improve the held-out task over the no-kit/short-note control, keep the case scoped; refine the reasoning or reject the generalization. Do not promote one winning case to a global rule.
+
+### P0. Taste regression checks (OT-REG-001)
+- [ ] Establish a known-good baseline and explicit invariants before editing: functional behavior, accepted design strengths, legibility/accessibility, intended audience, and user-specified parts that must remain untouched.
+- [ ] Use a synthetic visual card task: improve hierarchy while preserving the previously accepted typography, spacing, proportions and responsive layout. Change only the authorized part. Test screenshot comparison at the target widths plus functional checks; confirm through blind side-by-side human review which strengths were preserved and whether the intended issue improved.
+- [ ] Run a second synthetic case containing a one-off preference contradicting the prior task; current explicit requirements take precedence. Check the old profile is not permanently altered. Preserve no-change, tie, failure, rollback and dissent results. A passing screenshot diff alone does not establish taste.
+- [ ] If a candidate improves one metric while worsening an accepted strength, report the trade-off and do not replace the baseline without the appropriate review.
+
+### P1. One-command opt-in integration (after the first evidence gate)
+- [ ] Design the minimal installer only if meaningful benefit or a clearly useful pilot warrants it. Prefer existing Agent Skills routes; do not invent another harness. Target cloud Antigravity first, then Claude Code and Codex compatibility.
+- [ ] Provide preview/dry-run, explicit target repo and host, pinned kit version, check for existing instructions/settings/memory, merge a small routing entry only with repo-owner permission, and idempotent update/uninstall. Never replace or upload existing rules, private memory, or case files; preserve unrelated changes. Keep executable hooks/network features off unless separately authorized.
+- [ ] Test a fresh synthetic repository, existing AGENTS.md with independent instructions, repeat installs, upgrade, conflicts, missing/disabled skill, uninstall and rollback. Run command-level tests, fresh harness discovery, and a real benign creative-task smoke test. Document exact limitations and avoid claims of working one-command integration for untested hosts.
+
+### Deliverables and go/no-go
+- [ ] A source/method decision ledger, concise judgment report template, human correction template with consent/withdrawal handling, transfer and regression test results, and an integration guide that reflects actual tested capability.
+- [ ] Report which candidate methods changed, why, evidence strength, what was preserved, and which conditions invalidate them. Distinguish engineering tests, AI observations, and real human quality judgments. Stop expansion if the kit cannot beat a plain brief or concise note at comparable cost.
+
 ## Agent handoff / 執行要求
 
-請 Agent 先從 M1 逐個公開專案深入研究，再完成 M2 實機與負面測試，最後依 OT-FUN-001 做同一題有／無 Open Taste 的對照。每一步要保存來源、版本、可重現的檢查、實際結果與未完成項。允許失敗、反例與平手；不要把 AI 評審冒充真人、不要公開私人資料或未授權素材，也不要只因程式成功 build 就宣稱好玩。需要真人參與、付費或擴大外部權限時，先確認授權。
+請雲端 Antigravity 先從 M1 逐個公開專案深入研究，再完成 M2 實機與負面測試，最後依 OT-FUN-001 做同一題有／無 Open Taste 的對照；依 M5 測試品味遷移、回饋沉澱與退化防護。每一步要保存來源、版本、可重現的檢查、實際結果與未完成項。允許失敗、反例與平手；不要把 AI 評審冒充真人、不要公開私人資料或未授權素材，也不要只因程式成功 build 就宣稱好玩。需要真人參與、付費或擴大外部權限時，先確認授權。
 
 The objective is to demonstrate that the kit improves the result beyond an ordinary brief, not merely that the agent follows the kit.
