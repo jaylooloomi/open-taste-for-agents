@@ -20,11 +20,11 @@ docs/
   evaluation.md            # validation before an engine
 ```
 
-## Host compatibility status (updated 2026-12-25)
+## Host compatibility status (updated 2026-12-26)
 | Harness | Native project instructions | Skill discovery | Observed test status | Notes |
 |---|---|---|---|---|
 | **Google Antigravity (Cloud)** | `AGENTS.md` or `GEMINI.md`; `.agents/rules/` | `.agents/skills/<name>/SKILL.md` | **Live tested — PASS** ([report](../experiments/harness-compatibility-2026-12-25.md)) | Auto-loaded `AGENTS.md`, invoked `open-taste` on demand, loaded only `visual-design.md`, skipped kit on routine Python task, ignored prompt injection in untrusted case. |
-| **Claude Code** | `CLAUDE.md` (`@AGENTS.md`); modern versions also read `AGENTS.md` | `.claude/skills/<name>/SKILL.md` | **Static check PASS; live CLI NOT RUN** | Mirror skill byte-identical (`tools/validate_kit.py`); `claude` CLI not installed in cloud VM. Do not claim live compatibility until run on Claude Code. |
+| **Claude Code** | `CLAUDE.md` (`@AGENTS.md`); modern versions also read `AGENTS.md` | `.claude/skills/<name>/SKILL.md` | **Live tested — one read-only positive test PASS** (Claude Code 2.1.357, Windows, 2026-12-26) | Read-only design critique: `open-taste` skill loaded; read `TASTE.md`, `knowledge/README.md`, `knowledge/visual-design.md`, `taste-pool/README.md`; reported 0 human-reviewed cases; modified no files. Negative tests not run; treat as limited evidence. |
 | **OpenAI Codex** | `AGENTS.md`; directory overrides | `.agents/skills/<name>/SKILL.md` | **Static check PASS; live CLI NOT RUN** | `AGENTS.md` + `.agents/skills/open-taste/SKILL.md` verified; `codex` CLI not installed in cloud VM. Do not claim live compatibility until run on Codex. |
 
 Sources: [Claude memory](https://code.claude.com/docs/en/memory#agentsmd), [Claude skills](https://code.claude.com/docs/en/skills), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Codex skills](https://developers.openai.com/codex/skills), [Antigravity rules](https://antigravity.google/docs/rules/), [Antigravity skills](https://antigravity.google/docs/skills/), [Agent Skills specification](https://agentskills.io/specification).
@@ -50,8 +50,8 @@ Sources: [Claude memory](https://code.claude.com/docs/en/memory#agentsmd), [Clau
 Per `docs/todo.md` stop rules, we **intentionally deferred** building a one-command installer, CLI package, or MCP server:
 - Automated smoke pilots (`OT-FUN-001`, `OT-TRANSFER-001`, `OT-REG-001`) are complete, but **human blind evaluation has not been collected yet** (`0` human verdicts).
 - In `OT-FUN-001` (`n=1` smoke triplet), Open Taste (methods-only) incurred `+35%` wall-clock time and a mobile vertical overflow while a 39-word concise style note (`Arm C`) produced clean single-screen desktop/mobile output.
-- Claude Code and Codex CLIs have not yet been live-tested.
+- Claude Code has one read-only positive live test (2026-12-26, Claude Code 2.1.357 on Windows); negative tests have not been run. The Codex CLI has not yet been live-tested.
 
 Only revisit a minimal dry-run opt-in installer (with explicit target repo/host, pinned kit version, non-destructive routing merge, and idempotent rollback/uninstall) **after** real human blind comparisons show measurable benefit over a concise brief/note.
 
-繁中：採既有 Harness 入口和按需 Skills；已於雲端 Antigravity 實機完成探索與負面測試（Claude Code 與 Codex 僅完成靜態檢查，尚未實機測試）。因真人盲測尚未執行、尚未跨過增益門檻，P1 一鍵安裝器依停止規則**暫緩開發**，不盲目擴張架構。
+繁中：採既有 Harness 入口和按需 Skills；已於雲端 Antigravity 實機完成探索與負面測試（Claude Code 已於 2026-12-26（Claude Code 2.1.357，Windows）完成一次唯讀正向實機測試，負面測試尚未執行；Codex 僅完成靜態檢查，尚未實機測試）。因真人盲測尚未執行、尚未跨過增益門檻，P1 一鍵安裝器依停止規則**暫緩開發**，不盲目擴張架構。
