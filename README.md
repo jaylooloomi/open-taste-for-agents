@@ -1,146 +1,156 @@
-# Open Taste for Agents
+<h1 align="center">Open Taste for Agents</h1>
 
-> **The missing piece of AI: Human Taste.**
->
-> Give AI the ability to create not only what works, but what matters.
+<p align="center">
+  <b>The missing piece of AI: human taste.</b><br>
+  Help your AI agent judge what to keep, change and remove, and explain why.<br>
+  A Markdown skill for reviewing games, visual design and writing. No service or API key of its own.
+</p>
 
-[English](README.md) · [繁體中文](README.zh-TW.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/status-research%20preview-lightgrey" alt="status research preview">
+  <img src="https://img.shields.io/badge/Claude%20Code-skill-D97757" alt="Claude Code skill">
+  <a href="tests"><img src="https://img.shields.io/badge/tests-8%20passing-brightgreen" alt="tests 8 passing"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/lang-繁體中文-green" alt="繁體中文"></a>
+</p>
 
-**Status: vision and research, not an implemented or validated engine.** We welcome discussion before implementation.
+<p align="center">
+  <img src="docs/hero-before-after.png" width="900" alt="Three versions of one contact card. Before: every line has the same weight. Revised: the name stands out and 13 of 13 accepted traits are kept. Blocked: a neon version with a bigger name that broke 10 of 13 traits.">
+</p>
 
-## Agent integration (v0.2 research kit)
+<p align="center"><sub>Real screenshots from <a href="experiments/OT-REG-001/2026-12-25/REPORT.md">one of our experiments</a>. The traits were checked automatically. People have not rated these versions yet.</sub></p>
 
-This repository provides a **Markdown-first, zero-dependency judgment kit**, not a validated taste engine or human-rated dataset. Start from [AGENTS.md](AGENTS.md) and [TASTE.md](TASTE.md). The [architecture and compatibility matrix](docs/agent-integration.md) documents Claude Code, Codex and Antigravity opt-in paths (Cloud Antigravity live discovery and negative tests pass; Claude Code and Codex remain static-checked only until run on live CLIs). Both [open-taste skill](.agents/skills/open-taste/SKILL.md) and [Claude entry](.claude/skills/open-taste/SKILL.md) stay byte-identical. [Taste Pool](taste-pool/README.md) provides [case-template.md](taste-pool/case-template.md), [judgment-report-template.md](taste-pool/judgment-report-template.md), and [correction-template.md](taste-pool/correction-template.md); deterministic validation and on-demand lookup run via [tools/validate_kit.py](tools/validate_kit.py) and [tools/retrieve_taste.py](tools/retrieve_taste.py). The [knowledge layer](knowledge/README.md) contains 12 deduplicated candidate/needs-evidence methods distilled from 8 pinned upstream sources ([source ledger](knowledge/sources.md)). **No human-rated cases are published yet.**
+<p align="center"><a href="#try-it">Try it</a> · <a href="#what-we-have-learned-so-far">Results so far</a> · <a href="#contributing">Contribute a case</a></p>
 
-Read existing project rules first; invoke the skill only for creative judgment tasks. Taste guidance never overrides safety, consent, accessibility, product requirements or explicit user direction.
+An agent can make a card that works and still give every line the same weight. Ask it to improve the card, and it may make the name bigger while losing the parts you liked.
 
-**Observed execution status (2026-12-25):** See [docs/todo.md](docs/todo.md) and `experiments/` for reproducible automated checks: Cloud Antigravity harness & negative tests ([report](experiments/harness-compatibility-2026-12-25.md)), `OT-FUN-001` Night Courier A/B/C smoke pilot ([report](experiments/OT-FUN-001/2026-12-25/REPORT.md)), `OT-TRANSFER-001` synthetic transfer + counter-context check ([report](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md)), and `OT-REG-001` regression & one-off override checks ([report](experiments/OT-REG-001/2026-12-25/REPORT.md)). **Independent human blind evaluation is still pending (`0` human verdicts collected); no human preference or enjoyment gain is claimed.**
+Open Taste gives the agent a review process: understand the audience, look at the real result, make a small change, and protect what already works. "No change recommended" is a valid answer.
 
-## Mission
+> **Research preview.** The review process works today. We have not shown that people prefer the results: **0 human verdicts** have been collected so far.
 
-AI can produce code, interfaces, stories and games. Functional correctness alone does not tell it whether the result feels alive, makes people want to play again, respects a particular social moment, or deserves to exist in the first place.
+## Try it
 
-**Open Taste for Agents** is an open-source initiative to make contextual human judgment accessible to AI agents. Taste is more than an aesthetic preference: it includes recognizing quality, understanding the intended audience, making trade-offs, and knowing when a principle should be broken. Human taste is our north star, not a claim that AI has no taste or that taste is the only missing capability of AI.
+You need Git and an agent such as Claude Code.
 
-We want agents such as Claude Code, Codex and Antigravity to learn from real human feedback, not imitate a single style or equate model ratings with human experience.
+```sh
+git clone https://github.com/jaylooloomi/open-taste-for-agents
+cd open-taste-for-agents
+claude
+```
 
-## Product focus: learn judgment, not just style
+Then paste this:
 
-Open Taste is a judgment layer for existing agents, centered on **understanding why a result works, what to preserve, what to remove, and where that reasoning transfers**. It is not another coding harness, an arbitrary aesthetic rulebook, or an unverified taste score.
+```text
+Use the open-taste skill to review experiments/OT-REG-001/2026-12-25/baseline/card.html.
+Tell me what to keep, change and remove, and why. Do not edit any files.
+```
 
-| Priority | Capability | Current verification status (2026-12-25) |
-|---|---|---|
-| P0 | Contextual judgment | Templates, deterministic retrieval, plain-critique comparison, and `No change recommended` checks tested; human blind review pending. |
-| P0 | Human feedback distillation | Correction schema (`one-off-request` / `personal` / `project` / `principle`, consent, privacy, withdrawal) verified with synthetic tests; real human corrections pending. |
-| P0 | Transfer | `OT-TRANSFER-001` synthetic transfer check (*Sunlit Channels*) and novice-tutorial counter-context decline verified technically; human blind comparison pending. |
-| P0 | Regression protection | `OT-REG-001` Playwright invariant gate (`13/13` preserved on Case 1, one-off override without mutating saved profile on Case 2, bad candidate blocked) passes; human blind review pending. |
-| P1 | Opt-in integration | **Deferred (No-Go)** until real human blind comparisons prove gain over a concise style note and live Claude Code / Codex tests run. |
+In our test run, Claude Code found that the name, role and details all used 16px text, suggested a larger name, and listed the colors and spacing worth keeping. It also reported that no human-reviewed cases exist yet. Your wording will vary.
 
-`OT-FUN-001` automated/visual A/B/C smoke pilot (`n=1` triplet) is complete with all three arms passing the browser gate, exposing real trade-offs (Arm B cut shortcut wait time via `G01` probing, but cost `+35%` wall-clock time and had a 181px mobile vertical scroll defect vs. Arm C's 39-word concise note). Full execution status and next steps live in [docs/todo.md](docs/todo.md). **No human preference improvement is claimed until blinded human evaluations are collected.**
+To use it in your own project, follow the [manual setup](docs/agent-integration.md). There is no one-command installer.
 
-## Twenty domains of human taste
+## What it helps with
 
-| # | Domain | What good judgment means |
-|---:|---|---|
-| 1 | Playfulness | Meaningful choices, surprise, mastery, pacing; want to play again. |
-| 2 | Visual design | Composition, typography, visual hierarchy, material, character. |
-| 3 | Literature | Voice, rhythm, depth, implication, restraint. |
-| 4 | Humor | Timing, incongruity, context and audience. |
-| 5 | Storytelling | Character growth, suspense, emotional payoff. |
-| 6 | Music | Mood, atmosphere, rhythm, listener experience. |
-| 7 | Film | Framing, editing, acting and cinematic rhythm. |
-| 8 | Fashion | Personal expression, occasion, material and composition. |
-| 9 | Space | Light, atmosphere, scale, lived experience. |
-| 10 | Food | Flavor, texture, aroma and pairing; human sensory feedback. |
-| 11 | Emotional attunement | Know when to comfort, listen or give space. |
-| 12 | Social tact | Courtesy, distance, occasion and timing. |
-| 13 | Cultural sensitivity | Understand local, generational and community context. |
-| 14 | Teaching | Choose explanation, a hint, or independent discovery. |
-| 15 | Service | Be responsive without turning people into process inputs. |
-| 16 | Product judgment | Choose what deserves to exist and what to remove. |
-| 17 | Engineering judgment | Simplicity, abstraction, maintenance and change cost. |
-| 18 | Brand | Identity, memorability and enduring trust. |
-| 19 | Innovation | Distinguish meaningful novelty from spectacle. |
-| 20 | Trade-offs | Balance speed, quality, cost, risk and context. |
+| Area | Questions the agent works through |
+| --- | --- |
+| **Games** | Are the choices meaningful? Where is the player just waiting? |
+| **Visual design** | What should people notice first? Which details deserve to stay? |
+| **Writing** | Does the voice fit the reader? What can be left unsaid? |
 
-These are a proposed taxonomy, not 20 already implemented capabilities. Physical sensory experiences require human observation; social and ethical decisions must respect human consent and agency. The initial focus is game fun, human-centered visual design and writing.
+It is not meant for routine coding. Your instructions, accessibility, safety and correctness always come before taste.
 
-## Six research directions
+## How it works
 
-1. **Play and experience:** understand engagement, agency, challenge, surprise, cooperation and pacing rather than just functionality.
-2. **Human-centered design:** recognize character, craft, restraint and context rather than copying visual patterns.
-3. **Examples and counterexamples:** explain why an artifact works or fails, rather than storing scores alone.
-4. **Human evaluation:** compare versions with real people, including disagreements and uncertainty.
-5. **Continuous improvement:** propose, produce, evaluate, revise and distill what actually worked.
-6. **Open agent integration:** a portable format and eventually skills, CLI or MCP adapters that let agents retrieve relevant evidence and review their output.
+1. **Set the context.** Who is it for, how should it feel, and what must not change?
+2. **Look at the real thing.** The agent separates what it can see from what it assumes.
+3. **Pick a relevant method.** There are [12 candidate methods](knowledge/README.md), drawn from [8 public sources](knowledge/sources.md).
+4. **Suggest a small change.** Each review covers what to keep, change and remove, with the reason and when the advice would fail.
+5. **Ask a person.** Human feedback decides whether a change was really better.
 
-## Taste Pool — proposed core
+The full process is in [TASTE.md](TASTE.md).
 
-A Taste Pool is a case-based, growing repository of judgments. Each case should contain:
+## What we have learned so far
 
-| Field | Purpose |
-|---|---|
-| Domain / task / audience | The context where a judgment matters |
-| A/B artifacts or versions | Comparable, original or properly licensed examples |
-| Human verdict and rationale | Which was preferred and why, including ties and dissent |
-| Applicable context | When the reasoning transfers, and when it does not |
-| Counterexample | When breaking a principle improves the outcome |
-| Evidence / provenance | Human evaluation, observed behavior, consent, source and version |
-| Revision outcome | Whether the proposed change actually improved the experience |
+These are small, automated checks from 2026-12-25, not evidence of human preference.
 
-Proposed loop: **create → compare → ask why → revise → validate with humans → distill → retrieve on the next task**.
+| Experiment | What happened |
+| --- | --- |
+| [Protecting a good design](experiments/OT-REG-001/2026-12-25/REPORT.md) | The revised card kept 13 of 13 accepted traits. A deliberately bad version broke 10 and was blocked. |
+| [Making a small game](experiments/OT-FUN-001/2026-12-25/REPORT.md) | Open Taste found long waits at shortcut gates in its own first version and cut them by 40%. It also took 35% longer than using no guidance and left a scrolling problem on mobile. |
+| [Moving to a new context](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md) | The second game fit on one mobile screen, but took almost twice as long to make as the version without guidance. |
 
-For example, a game can be mechanically correct but dull; test two variants with independent players, keep the meaningful choices and pacing that led to replay, and record the reason and context. A visual design may be functional but lack texture or visual hierarchy; compare the revisions rather than treating a single style as universally correct.
+In the game test, a 39-word style note gave a cleaner mobile screen than Open Taste did. We have no evidence yet that Open Taste beats a short, well-written note. That is the next question to answer.
 
-Use human-confirmed cases, not fabricated votes or simulated reviewers presented as people. Keep subjective preferences distinct from accessibility, safety, correctness, and non-negotiable constraints. Obtain permission and separate private cases from public data; never include client or personal records without consent.
+## Compatibility
 
-## Existing work and how we might differ
+| Agent | Status |
+| --- | --- |
+| Antigravity (cloud) | Tested live on 2026-12-25 |
+| Claude Code | Tested live on 2026-12-26 with one design review (v2.1.357, Windows) |
+| Codex | Files checked. Not yet tested live. |
 
-These are public projects and research sources identified on 2026-12-25. Their claims have not been independently reproduced for this project.
+The optional tools run on Python with no extra packages:
 
-| Project | Scope | Evidence and reuse notes |
-|---|---|---|
-| [human-taste-skill](https://github.com/Alpha-Mintamir/human-taste-skill) | UX, code, content review rubrics | MIT; structured review criteria, not validated human judgments. |
-| [taste-skills](https://github.com/Dragoon0x/taste-skills) | Visual design skills | MIT; opinionated design heuristics, not universal rules. |
-| [RecursiveGameCreator](https://github.com/IMBALDY/RecursiveGameCreator) | Design → build → play → review game harness | MIT code; assets have separate rights. Simulated play is not human fun. |
-| [TASTE](https://github.com/purvanshi/taste) | Designer panel preference data and scoring model | MIT code; designer comparisons and scorer; dataset rights need review. |
-| [WritingPreferenceBench](https://github.com/WritingPreferenceBench/Writing-Preference-Bench) | 1,800 Chinese/English creative writing preference pairs | 1,800 cross-language pairs; README indicates ODC-BY and research/education use; verify reuse terms. |
-| [Taste Calibrator](https://github.com/wangxianda941030/taste-calibrator-skill) | Personal taste calibration via adaptive questions and counterexamples | MIT; adaptive elicitation and contextual counterexamples. |
-| [Argilla](https://github.com/argilla-io/argilla) | Human feedback and data annotation infrastructure | Apache-2.0 annotation infrastructure, not a taste model. |
-| [21st Taste](https://mcp.21st.dev/docs/taste) / [public skills](https://github.com/21st-dev/skill) | Project-specific preferences and reasons; public agent skills | Project preference retention and public skills; the platform is not assumed open source. |
+```sh
+python tools/validate_kit.py
+python -m unittest discover -s tests
+python tools/retrieve_taste.py --domain visual-design --query "business card"
+```
 
-### Reference URL catalog
+## Where this is going
 
-The eight prior-art groups above are expanded below to include their direct project, product-documentation and research-paper URLs. The table distinguishes source access from permission to reuse code, data and assets. These are references identified during research, not an approved external dataset or a claim that the reported results have been reproduced.
+The goal is a **Taste Pool**: an open collection of real human judgments that agents can look up. Each case records which version people chose, why, who it was for, and who disagreed. It is empty today, and we will not fill it with invented votes.
 
-| Resource | URL | Type | What it covers | License / reuse caution | What to learn |
-|---|---|---|---|---|---|
-| human-taste-skill | <https://github.com/Alpha-Mintamir/human-taste-skill> | Open-source skill | UX, code and content review | MIT | Evaluation rubrics and critique reports; not human-validated taste by itself. |
-| taste-skills | <https://github.com/Dragoon0x/taste-skills> | Open-source skill collection | Visual design, typography and interaction | MIT | Concrete design heuristics and instructions; test against different briefs rather than treating them as universal rules. |
-| RecursiveGameCreator | <https://github.com/IMBALDY/RecursiveGameCreator> | Open-source game harness | Design, build, play and review loop | MIT code; assets separate | Iterative game experience workflow; agent play and task scores do not establish human fun. |
-| TASTE | <https://github.com/purvanshi/taste> | Research code / preference data | Designer preference pairs and scoring model | MIT code; dataset terms separately verify | Human designer comparisons and scorer; compare transferable reasons versus rating alone. |
-| TASTE paper | <https://arxiv.org/abs/2605.20731> | Research paper | Designer preference methodology | Publication and reuse terms separate | Study benchmark design and limitations; do not import paper or dataset wholesale. |
-| WritingPreferenceBench | <https://github.com/WritingPreferenceBench/Writing-Preference-Bench> | Research benchmark | 1,800 English/Chinese writing pairs, including humor | README indicates ODC-BY and research/education use; verify before reuse | Study human preference pairs matched on objective factors and evaluator limitations. |
-| Taste Calibrator | <https://github.com/wangxianda941030/taste-calibrator-skill> | Open-source skill | Personal taste discovery and counterexamples | MIT | Adaptive comparison, eliciting reasons and calibrating within-person preferences. |
-| Argilla | <https://github.com/argilla-io/argilla> | Open-source annotation platform | Human feedback workflows | Apache-2.0 code; data terms separately verify | Annotation infrastructure, rater disagreements and evidence governance; not a taste engine. |
-| 21st Taste | <https://mcp.21st.dev/docs/taste> | Public product documentation | Project preference examples, reasons and retrieval | Product/platform not assumed open source | Study preference capture and correction workflows. |
-| 21st public skills | <https://github.com/21st-dev/skill> | Public skill repository | Agent integration | Apache-2.0 code; individual asset terms separately verify | Study the agent interface separately from the commercial service. |
+1. Collect blind comparisons from real people for the existing experiments.
+2. Publish a small set of cases for games, design and writing.
+3. Test whether agents do better with those cases than without them.
 
-The proposed contribution is not a new universal rating rubric: it is a shared, context-aware, human-evidence-centered Taste Pool spanning domains, with feedback and revision loops usable by multiple agents. The combination is a hypothesis to validate, not a claim of novelty. Evaluate against existing domain tools and simple A/B comparisons before building a large system.
+See the [task list](docs/todo.md) and [evaluation plan](docs/evaluation.md).
 
-### Evaluation and roadmap
+<details>
+<summary><b>The 20 areas of taste we would like to explore</b></summary>
 
-- **Phase 0 — now:** articulate the mission and taxonomy; review public prior art.
-- **Phase 1:** specify a minimal case format and a small openly licensed collection of human-reviewed cases in games, design and writing. Include conflicting tastes, uncertainty and context.
-- **Phase 2:** compare an agent with and without retrieved taste cases on held-out artifacts using blinded human pairs; measure preference improvement, rationale quality, reversals, and false generalizations. Record failures alongside wins.
-- **Phase 3:** integrate the evidence workflow into existing agents, then extend domains only where a meaningful human evaluation is feasible.
+<br>
 
-The other 17 domains begin as proposed categories, not completed features. No pretrained model, live MCP server, human-rated dataset or validated scoring claims exist yet. The draft Markdown integration guide is available above; its runtime behavior has not yet been tested.
+Games, visual design and writing come first. The rest are ideas, not features.
+
+| Area | What good judgment means |
+| --- | --- |
+| Playfulness | Meaningful choices, surprise, mastery and pacing |
+| Visual design | Composition, typography, hierarchy and character |
+| Literature | Voice, rhythm, depth and restraint |
+| Humor | Timing, contrast and audience |
+| Storytelling | Character growth, suspense and payoff |
+| Music | Mood, atmosphere and rhythm |
+| Film | Framing, editing and acting |
+| Fashion | Expression, occasion and material |
+| Space | Light, scale and lived experience |
+| Food | Flavor, texture, aroma and pairing |
+| Emotional attunement | When to comfort, listen or give space |
+| Social tact | Courtesy, distance and timing |
+| Cultural sensitivity | Local, generational and community context |
+| Teaching | When to explain, hint or let someone discover |
+| Service | Being responsive without treating people as inputs |
+| Product judgment | What deserves to exist and what to remove |
+| Engineering judgment | Simplicity, maintenance and the cost of change |
+| Brand | Identity, memorability and trust |
+| Innovation | Telling useful novelty from spectacle |
+| Trade-offs | Balancing speed, quality, cost and risk |
+
+</details>
+
+## Related projects
+
+Open Taste learns from [human-taste-skill](https://github.com/Alpha-Mintamir/human-taste-skill), [taste-skills](https://github.com/Dragoon0x/taste-skills), [RecursiveGameCreator](https://github.com/IMBALDY/RecursiveGameCreator), [TASTE](https://github.com/purvanshi/taste) ([paper](https://arxiv.org/abs/2605.20731)), [WritingPreferenceBench](https://github.com/WritingPreferenceBench/Writing-Preference-Bench), [Taste Calibrator](https://github.com/wangxianda941030/taste-calibrator-skill), [Argilla](https://github.com/argilla-io/argilla) and [21st Taste](https://21st.dev/docs/taste) ([skills](https://github.com/21st-dev/skill)).
+
+The [source notes](knowledge/sources.md) cover what we took from each, what we left out, and the license terms. We have not reproduced their reported results.
 
 ## Contributing
 
-We welcome specific cases, counterexamples, critiques and research links. Only submit material you own or have permission to share; identify the source and license. Do not post private feedback, credentials or identifying information about raters without consent. Preserve disagreement rather than forcing one universal taste. This project's vision is open for discussion; implementation, data governance and benchmark design will be developed transparently.
+The most useful contribution is a real comparison: two versions, which one people preferred, and why. Disagreement is welcome. Start with the [case template](taste-pool/case-template.md).
+
+Share only work you own or have permission to use, and leave out private or identifying details.
 
 ## License
 
-Project code and original documentation: MIT. Third-party works, linked data, media and assets retain their own licenses.
+[MIT](LICENSE). You can use, change and sell work based on this project's code and original documentation, as long as you keep the copyright and license notice. Linked projects, data and media keep their own licenses.

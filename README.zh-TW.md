@@ -1,136 +1,156 @@
-# Open Taste for Agents
+<h1 align="center">Open Taste for Agents</h1>
 
-> **AI 缺失的最後一塊拼圖：人類品味（Human Taste）。**
->
-> 讓 AI 不只創造能運作的東西，也能創造真正有意義的成果。
+<p align="center">
+  <b>AI 缺失的最後一塊拼圖：人類品味。</b><br>
+  讓 AI Agent 學會判斷什麼該保留、修改或刪除，並說清楚理由。<br>
+  用 Markdown 寫成的 skill，可評析遊戲、視覺設計和文字。本身不需要另外的服務或 API key。
+</p>
 
-[English](README.md) · [繁體中文](README.zh-TW.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/status-research%20preview-lightgrey" alt="status research preview">
+  <img src="https://img.shields.io/badge/Claude%20Code-skill-D97757" alt="Claude Code skill">
+  <a href="tests"><img src="https://img.shields.io/badge/tests-8%20passing-brightgreen" alt="tests 8 passing"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/lang-English-green" alt="English"></a>
+</p>
 
-**狀態：願景與研究階段，並非已完成實作或驗證的品味引擎。**
+<p align="center">
+  <img src="docs/hero-before-after.png" width="900" alt="同一張名片的三個版本。修改前：每行文字一樣重。修改後：姓名變得醒目，13 項既有優點全部保留。被擋下的版本：霓虹風格、姓名更大，但破壞了 13 項中的 10 項。">
+</p>
 
-## Agent 接入（v0.2 研究套件）
+<p align="center"><sub>圖片是<a href="experiments/OT-REG-001/2026-12-25/REPORT.md">其中一項實驗</a>的真實截圖。優點是否保留由程式自動檢查，這些版本還沒有經過真人評分。</sub></p>
 
-以 Markdown 與零依賴工具為核心，不另造重型引擎。從 [AGENTS.md](AGENTS.md) 與 [TASTE.md](TASTE.md) 開始；[架構與相容性表](docs/agent-integration.md) 記錄 Claude Code、Codex、Antigravity 接入狀態（雲端 Antigravity 已完成實機探索與負面測試；Claude Code 與 Codex 目前僅完成靜態相容檢查，尚未在兩家實機 CLI 驗證）。[共通 open-taste Skill](.agents/skills/open-taste/SKILL.md) 與 [Claude 相容入口](.claude/skills/open-taste/SKILL.md) 保持位元組一致；[Taste Pool](taste-pool/README.md) 提供 [案例模板](taste-pool/case-template.md)、[判斷報告模板](taste-pool/judgment-report-template.md) 與 [真人修正模板](taste-pool/correction-template.md)，並可透過 [tools/validate_kit.py](tools/validate_kit.py) 與 [tools/retrieve_taste.py](tools/retrieve_taste.py) 執行確定性驗證與按需載入。[知識層](knowledge/README.md) 已完成八個公開先例的固定版本稽核與去重沉澱，共 12 種候選／待證方法，完整來源、授權與拒絕清單見 [來源分流總表](knowledge/sources.md)。**目前尚無公開真人評價案例。**
+<p align="center"><a href="#開始試用">開始試用</a> · <a href="#目前的實驗結果">實驗結果</a> · <a href="#參與貢獻">提供案例</a></p>
 
-先讀既有專案指令，僅於創意判斷任務按需載入 Skill。品味指引不得蓋過安全、同意、無障礙、產品需求或使用者本次明確指令。
+Agent 能做出一張功能正常的名片，卻可能讓每行文字看起來一樣重要。請它改好看一點，它可能把姓名放大，卻弄丟你原本喜歡的地方。
 
-**實測進度（2026-12-25）：** 完整證據見 [docs/todo.md](docs/todo.md) 與 `experiments/`——已完成雲端 Antigravity 接入與負面測試（[報告](experiments/harness-compatibility-2026-12-25.md)）、`OT-FUN-001`《夜間快遞》A/B/C 煙霧對照實驗（[報告](experiments/OT-FUN-001/2026-12-25/REPORT.md)）、`OT-TRANSFER-001` 合成跨情境遷移與反例情境檢查（[報告](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md)）及 `OT-REG-001` 退化與單次覆蓋驗收（[報告](experiments/OT-REG-001/2026-12-25/REPORT.md)）。**獨立真人盲測均待完成（目前 0 筆真人評審），不得宣稱人類偏好或趣味增益。**
+Open Taste 給 Agent 一套評析流程：先了解對象，查看實際成果，只做小幅修改，並守住原本的優點。「不建議修改」也是合理的答案。
 
-## 核心價值
+> **研究預覽版。** 評析流程現在就能使用，但我們還沒有證明大家更喜歡改出來的結果。目前收集到的真人評審是 **0 筆**。
 
-**AI 已經學會如何創造。我們要讓 AI 學會判斷什麼是好的創造。**
+## 開始試用
 
-最後一塊拼圖的願景，不是更多知識、算力或執行能力，而是 **Taste：理解人的感受、辨別品質、做出取捨的能力。**
+你需要 Git，以及 Claude Code 這類 Agent。
 
-- 能寫程式，不代表知道什麼產品值得做。
-- 能畫圖，不代表知道什麼設計令人感動。
-- 能做遊戲，不代表知道什麼讓人想繼續玩。
-- 能說話，不代表知道什麼時候應該沉默。
+```sh
+git clone https://github.com/jaylooloomi/open-taste-for-agents
+cd open-taste-for-agents
+claude
+```
 
-這是人類判斷力的開源基礎設施。使命不是將所有人的品味統一，也不預設 AI 永遠無法學會；我們希望從真實人類回饋理解不同情境下的好壞、理由、界線與取捨，讓包括 Claude Code、Codex、Antigravity 在內的 Agent 持續修正判斷。
+接著貼上：
 
-## 產品核心：學會判斷，而不只是模仿風格
+```text
+用 open-taste skill 評析 experiments/OT-REG-001/2026-12-25/baseline/card.html。
+告訴我該保留、修改和刪除什麼，以及理由。不要修改任何檔案。
+```
 
-Open Taste 是既有 Agent 的品味判斷層，核心是 **知道成果為什麼好、什麼值得保留、什麼應該刪掉，以及何時可以把經驗遷移到另一個情境。** 不是另一套 Coding Harness、萬用美學規則或尚未驗證的品味分數。
+我們用英文版提示詞實測時，Claude Code 發現姓名、職稱和細節全是 16px，建議放大姓名，也列出值得保留的配色和間距。它還主動說明目前沒有真人評審案例。每次的回答用字會有些不同。
 
-| 優先順序 | 能力 | 目前驗收狀態（2026-12-25） |
-|---|---|---|
-| P0 | 情境化品味判斷 | 已完成模板、按需載入、純文字對照批評與「不建議修改」檢查；真人盲評待補。 |
-| P0 | 真人回饋沉澱 | 已以合成測試驗證四類作用範圍、同意、隱私隔離與撤回機制；真實真人修正紀錄待補。 |
-| P0 | 跨情境遷移 | `OT-TRANSFER-001`（《Sunlit Channels》合成遷移＋銀髮新手教學反例拒絕）已完成技術與視覺驗收；真人盲評待補。 |
-| P0 | 防止品味退化 | `OT-REG-001` Playwright 不變量閘門通過（Case 1 保留 13/13 優點並改善層級、Case 2 單次深色覆蓋不汙染舊設定、刻意退化版本遭阻擋）；真人盲評待補。 |
-| P1 | 一鍵選擇接入 | **依停止規則暫緩（No-Go）**：在真人盲測跨過簡短風格說明基線門檻及完成三家實機驗證前，不盲目開發安裝器或引擎。 |
+想用在自己的專案，請照[手動設定說明](docs/agent-integration.md)操作。目前沒有一鍵安裝。
 
-`OT-FUN-001` 自動化／視覺煙霧對照（1 組 A/B/C）三組皆通過瀏覽器功能閘門，同時揭露真實取捨：B 組（僅用候選方法層）藉 `G01` 軌跡分析削減 40% 捷徑等待時間，但耗時多 35% 且手機版出現 181px 垂直捲動溢位與局部文字重疊，而 39 字簡短風格說明組（C 組）呈現極為乾淨的單屏介面。完整紀錄見 [docs/todo.md](docs/todo.md)；**尚未取得真人偏好增益證據。**
+## 適合用在哪裡
 
-## 20 種 Taste
+| 領域 | Agent 會思考的問題 |
+| --- | --- |
+| **遊戲** | 玩家的選擇有意義嗎？哪些時間只是在等待？ |
+| **視覺設計** | 大家應該先看到什麼？哪些細節值得留下？ |
+| **文字** | 語氣適合讀者嗎？哪些話可以不說？ |
 
-| # | 領域 | 判斷重點 |
-|---:|---|---|
-| 1 | 遊戲趣味 | 有意義的選擇、驚喜、精熟、節奏與重玩動機。 |
-| 2 | 視覺美感 | 構圖、字體、層級、材質與個性。 |
-| 3 | 文學品味 | 聲音、節奏、深度、言外之意與克制。 |
-| 4 | 幽默感 | 笑點、反差、時機、受眾。 |
-| 5 | 故事品味 | 角色成長、鋪陳、懸念與情感回報。 |
-| 6 | 音樂品味 | 情緒、氛圍、節奏與聽眾感受。 |
-| 7 | 電影品味 | 構圖、剪接、表演與鏡頭節奏。 |
-| 8 | 時尚品味 | 個人風格、場合、材質與搭配。 |
-| 9 | 空間品味 | 光影、氛圍、尺度與生活感。 |
-| 10 | 料理品味 | 味道、口感、香氣與搭配；仰賴真實感官回饋。 |
-| 11 | 情感品味 | 何時安慰、傾聽或保留空間。 |
-| 12 | 社交分寸 | 禮貌、距離、場合和對話時機。 |
-| 13 | 文化敏感度 | 理解地方、世代與社群語境。 |
-| 14 | 教學品味 | 選擇解釋、提示或自主發現。 |
-| 15 | 服務體驗 | 讓人感到被理解，而非只是被流程處理。 |
-| 16 | 產品品味 | 決定值得做的功能與應刪除的功能。 |
-| 17 | 工程品味 | 取捨簡單解法、抽象化、維護與變更成本。 |
-| 18 | 品牌品味 | 辨識度、記憶點與長期信任。 |
-| 19 | 創新品味 | 分辨有意義的創新與表面新奇。 |
-| 20 | 取捨品味 | 依情境平衡速度、品質、成本與風險。 |
+一般寫程式不需要用它。你的指示、無障礙、安全和正確性，永遠優先於品味。
 
-這些沒有唯一正解；依賴情境、受眾與真實感受。AI 能模仿其中許多判斷，但不能保證符合人的期待。真人感官、個人選擇和價值界線不能假裝已驗證。
+## 運作方式
 
-## 六個發展方向
+1. **先了解情境。** 給誰用、希望帶來什麼感受、哪些地方不能動？
+2. **查看實際成果。** 分清楚哪些是親眼所見，哪些只是推測。
+3. **選擇相關方法。** 目前有 [12 種候選方法](knowledge/README.md)，整理自 [8 個公開來源](knowledge/sources.md)。
+4. **提出小幅修改。** 說明該保留、修改和刪除什麼、理由，以及建議在什麼情況下不適用。
+5. **請真人判斷。** 修改是否真的更好，由人的回饋決定。
 
-1. 遊戲趣味與體驗：期待、驚喜、挑戰、節奏、選擇、合作、成就感。
-2. 設計人味：構圖、留白、材質、細節、情感與個性。
-3. 案例與反例：收集優秀和失敗的作品與理由，不只是打分數。
-4. 人類評審：真人比較版本、標註理由、保留分歧與不確定性。
-5. 持續迭代：產出 → 比較 → 批評 → 改版 → 真人驗證 → 沉澱經驗。
-6. Agent 開放整合：以可攜資料規格為核心，未來支援 Skills、CLI、MCP 等介面。
+完整流程請看 [TASTE.md](TASTE.md)。
 
-## Taste Pool
+## 目前的實驗結果
 
-保留 A/B 作品、誰偏好哪版、為什麼、適用情境、反例、真實證據與改版結果。讓人類的判斷成為可重用經驗，而不是一條凌駕所有情境的規則。
+以下是 2026-12-25 的小規模自動檢查，不能證明人更喜歡這些結果。
 
-| 欄位 | 用途 |
-|---|---|
-| 領域／任務／受眾 | 適用的判斷情境 |
-| A/B 作品 | 同一需求下的原創或有權使用的作品、版本 |
-| 真人判斷與理由 | 偏好哪個版本及理由，包含平手與分歧 |
-| 適用與不適用範圍 | 判斷何時可轉移到另一個情境 |
-| 反例 | 哪些情境打破原則反而更好 |
-| 證據與來源 | 真人觀察、同意、來源、版本與授權 |
-| 改版結果 | 是否經實際真人再次驗證而改善 |
+| 實驗 | 結果 |
+| --- | --- |
+| [守住好設計](experiments/OT-REG-001/2026-12-25/REPORT.md) | 修改後的名片保留全部 13 項優點。刻意做壞的版本破壞 10 項，因此被擋下。 |
+| [製作小遊戲](experiments/OT-FUN-001/2026-12-25/REPORT.md) | Open Taste 發現自己的初版在捷徑閘門等太久，將等待時間減少 40%。但它比不用任何指引多花 35% 的時間，手機版也留下需要捲動的問題。 |
+| [換到新情境](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md) | 第二款遊戲能完整放進手機單一畫面，但製作時間接近無指引版本的兩倍。 |
 
-迴圈：**產出 → 比較 → 追問理由 → 改版 → 真人驗證 → 沉澱 → 後續任務檢索。** 例如遊戲功能正確但乏味，應比較玩家的實際選擇與重玩意願；設計臨場感不足，應比較具體改版，而不是把特定美術風格當成萬用答案。禁止虛構評審與來源、將模型自評冒充真人，或發布未經允許的私人內容。
+在小遊戲實驗裡，一段 39 字的風格說明，做出的手機畫面比 Open Taste 更乾淨。我們還沒有證據能說 Open Taste 勝過一段寫得好的簡短說明，這是下一個要回答的問題。
 
-## 先例與差異
+## 相容性
 
-下表包含 2026-12-25 查閱的七個公開專案及 21st Taste，尚未獨立重現其研究結果。部分為研究資料或商業服務的公開元件；不能把所有程式、資料和素材都假定為同一授權。此專案的差異假設是跨領域、跨 Agent 的真人回饋與修正閉環，尚未完成驗證。
+| Agent | 狀態 |
+| --- | --- |
+| Antigravity（雲端） | 2026-12-25 實機測試通過 |
+| Claude Code | 2026-12-26 以一次設計評析實機測試通過（v2.1.357，Windows） |
+| Codex | 已檢查檔案，尚未實機測試 |
 
-第一階段先驗證遊戲趣味、設計人味、文字表達，其餘領域保留分類；先比較實際改進前後，而非用 AI 自評證明 AI 已有品味。
+選用工具以 Python 執行，不需要安裝其他套件：
 
-### 參考資源網址表
+```sh
+python tools/validate_kit.py
+python -m unittest discover -s tests
+python tools/retrieve_taste.py --domain visual-design --query "business card"
+```
 
-| 資源 | 網址 | 類型 | 研究方向 | 授權注意 | 可學習的重點 |
-|---|---|---|---|---|---|
-| Human Taste Skill | <https://github.com/Alpha-Mintamir/human-taste-skill> | 開源 Skill | UX／程式／文字評審 | MIT | 結構化評審、指出最有價值的改版；模型評分不等同真人認可。 |
-| Taste Skills | <https://github.com/Dragoon0x/taste-skills> | 開源 Skill 集合 | 視覺、字體、色彩與互動 | MIT | 具體的視覺判斷與反例；避免普遍化單一風格。 |
-| RecursiveGameCreator | <https://github.com/IMBALDY/RecursiveGameCreator> | 開源遊戲 Harness | 設計、建置、試玩、評審循環 | 程式碼 MIT；素材另核 | 以行為軌跡改良遊戲；AI 試玩不是人類趣味證據。 |
-| TASTE | <https://github.com/purvanshi/taste> | 研究程式／偏好資料 | 設計師多維度比較與評分模型 | 程式碼 MIT；資料另核 | 參考真人偏好、分歧與多維度評價。 |
-| TASTE 論文 | <https://arxiv.org/abs/2605.20731> | 研究論文 | 偏好方法與驗證設計 | 論文及資料權利分別核對 | 參考實驗設計和限制，而非直接複製素材。 |
-| WritingPreferenceBench | <https://github.com/WritingPreferenceBench/Writing-Preference-Bench> | 研究基準 | 1,800 組中英文寫作偏好 | README 標示 ODC-BY 及研究教育使用；另核 | 控制客觀正確性與篇幅，研究主觀偏好。 |
-| Taste Calibrator | <https://github.com/wangxianda941030/taste-calibrator-skill> | 開源 Skill | 個人品味校準與反例 | MIT | 適應性追問、找出競爭解釋，保留個人界線。 |
-| Argilla | <https://github.com/argilla-io/argilla> | 開源標註平台 | 真人回饋與標註 | 程式碼 Apache-2.0；資料另核 | 區分 AI 建議、個別真人評價、版本和來源。 |
-| 21st Taste | <https://mcp.21st.dev/docs/taste> | 產品公開文件 | 專案偏好、理由、檢索 | 不假設整個平台開源 | 偏好擷取、理由、修正和作用範圍。 |
-| 21st public skills | <https://github.com/21st-dev/skill> | 公開 Skills | Agent 接入方式 | 程式碼 Apache-2.0；個別素材另核 | 分開研究接入能力和商業服務。 |
+## 接下來的方向
 
-以上 10 筆連結屬八項先例群組；公開可讀不代表允許將資料、程式或素材搬進本 repo。三家 Harness 官方文件另見 [接入架構](docs/agent-integration.md)。
+我們想建立 **Taste Pool**：一個開放的真人判斷案例庫，讓 Agent 在需要時查詢。每個案例會記錄大家選了哪一版、為什麼、適合誰，以及誰有不同意見。目前還是空的，我們不會用捏造的投票填滿它。
 
-## 評估與路線圖
+1. 為現有實驗收集真人盲測結果。
+2. 公開一小批遊戲、設計和文字案例。
+3. 比較 Agent 有沒有這些案例時的表現差異。
 
-- 階段 0（目前）：使命、分類、先例、Markdown 接入、候選聚合方法、待辦與實驗設計。這些文件已就位，尚未完成實驗。
-- 階段 1：建立遊戲、視覺設計及寫作的最小案例格式，蒐集有權公開且真人評審的樣本，保留分歧與不確定性。
-- 階段 2：使用 [驗收流程](docs/evaluation.md) 在相同條件下盲評有／無品味案例的 Agent 產出，對照普通短風格指引，量測偏好差異、理由品質、反轉、錯誤泛化與成本。
-- 階段 3：實際驗證現有 Agent 的整合，再擴展其他領域。依證據決定是否開發 CLI、MCP 或自動檢索，不為開發而開發。
+詳情請看[待辦清單](docs/todo.md)和[評估計畫](docs/evaluation.md)。
 
-其餘 17 類是分類方向，不代表功能已經完成。沒有預訓練模型、線上 MCP 服務、真人評價資料集、驗證分數或已測試的安裝器。
+<details>
+<summary><b>想探索的 20 種品味</b></summary>
 
-## 貢獻方式
+<br>
 
-歡迎具體案例、反例、評析與研究來源。提交者須擁有使用權或取得授權，標明出處及授權。禁止發布未經同意的私人回饋、評審可識別資訊或憑證。保留人類分歧，而非強迫統一品味。
+先從遊戲、視覺設計和文字開始。其他是未來的方向，不是現有功能。
+
+| 領域 | 好的判斷是什麼 |
+| --- | --- |
+| 遊戲趣味 | 有意義的選擇、驚喜、精熟與節奏 |
+| 視覺美感 | 構圖、字體、層級與個性 |
+| 文學品味 | 聲音、節奏、深度與克制 |
+| 幽默感 | 時機、反差與受眾 |
+| 故事品味 | 角色成長、懸念與情感回報 |
+| 音樂品味 | 情緒、氛圍與節奏 |
+| 電影品味 | 構圖、剪接與表演 |
+| 時尚品味 | 個人風格、場合與材質 |
+| 空間品味 | 光影、尺度與生活感 |
+| 料理品味 | 味道、口感、香氣與搭配 |
+| 情感品味 | 何時安慰、傾聽或保留空間 |
+| 社交分寸 | 禮貌、距離與時機 |
+| 文化敏感度 | 地方、世代與社群語境 |
+| 教學品味 | 何時解釋、提示或讓人自己發現 |
+| 服務體驗 | 回應需求，不把人當成流程的一環 |
+| 產品品味 | 什麼值得做，什麼應該刪除 |
+| 工程品味 | 簡單、好維護，以及變更成本 |
+| 品牌品味 | 辨識度、記憶點與信任 |
+| 創新品味 | 分辨有用的創新與表面的新奇 |
+| 取捨品味 | 平衡速度、品質、成本與風險 |
+
+</details>
+
+## 相關專案
+
+Open Taste 參考了 [human-taste-skill](https://github.com/Alpha-Mintamir/human-taste-skill)、[taste-skills](https://github.com/Dragoon0x/taste-skills)、[RecursiveGameCreator](https://github.com/IMBALDY/RecursiveGameCreator)、[TASTE](https://github.com/purvanshi/taste)（[論文](https://arxiv.org/abs/2605.20731)）、[WritingPreferenceBench](https://github.com/WritingPreferenceBench/Writing-Preference-Bench)、[Taste Calibrator](https://github.com/wangxianda941030/taste-calibrator-skill)、[Argilla](https://github.com/argilla-io/argilla) 和 [21st Taste](https://21st.dev/docs/taste)（[skills](https://github.com/21st-dev/skill)）。
+
+我們採用了什麼、捨棄了什麼，以及各專案的授權，都寫在[來源說明](knowledge/sources.md)。我們尚未重現它們公布的成果。
+
+## 參與貢獻
+
+最有幫助的是真實比較：兩個版本、大家偏好哪一個，以及為什麼。也歡迎不同意見。可以從[案例範本](taste-pool/case-template.md)開始。
+
+請只分享自己擁有或已取得授權的作品，並移除私人和可識別身分的資訊。
 
 ## 授權
 
-本專案程式碼及原創文件採 MIT；第三方作品、連結資料與素材保留各自授權。
+[MIT](LICENSE)。你可以自由使用、修改本專案的程式碼和原創文件，也能用於商業用途，只要保留版權和授權聲明。連結的專案、資料和媒體各自適用原本的授權。
