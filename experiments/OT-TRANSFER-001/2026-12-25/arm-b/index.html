@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunlit Channels — Garden Water Puzzle</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-shell" aria-label="Sunlit Channels garden puzzle">
+    <header class="top-bar">
+      <div class="brand-group">
+        <h1 class="title">Sunlit Channels</h1>
+        <p class="subtitle">Route <strong>13 drops</strong> from the spring to bloom all 3 plants.</p>
+      </div>
+      <div class="action-group" role="group" aria-label="Puzzle actions">
+        <button id="undo-btn" class="action-btn" type="button" disabled aria-label="Undo last move (Z)">
+          <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7.5 5.5L3.5 9.5L7.5 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4.5 9.5H12.5C14.7 9.5 16.5 11.3 16.5 13.5C16.5 14.3 16.2 15 15.8 15.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Undo</span>
+        </button>
+        <button id="reset-btn" class="action-btn action-btn--reset" type="button" aria-label="Reset garden puzzle (R)">
+          <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M15.8 10A5.8 5.8 0 1 1 14.1 5.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M14.5 2.8V6.4H10.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud-strip" aria-label="Water supply and plant hydration">
+      <div class="supply-panel" aria-live="polite">
+        <div class="supply-header">
+          <span class="supply-label">Spring Supply</span>
+          <span id="water-readout" class="water-readout">10 / 13 drops</span>
+        </div>
+        <div id="water-meter" class="water-meter" role="meter" aria-label="Water used from fixed spring supply" aria-valuemin="0" aria-valuemax="13" aria-valuenow="10"></div>
+      </div>
+
+      <div id="plants-panel" class="plants-panel" aria-label="Thirsty garden plants"></div>
+    </section>
+
+    <section class="board-stage" aria-label="Garden channel board">
+      <div id="win-banner" class="win-banner" role="status" aria-live="polite" hidden>
+        <div class="win-banner__text">
+          <span class="win-badge" id="win-route-name">Garden in Bloom</span>
+          <span class="win-detail" id="win-detail">All 3 plants hydrated within the 13-drop budget.</span>
+        </div>
+        <div class="win-banner__actions">
+          <span class="routes-pill" id="routes-pill">1 / 3 routes</span>
+          <button id="win-reset-btn" class="win-btn" type="button">Try Another Route</button>
+        </div>
+      </div>
+
+      <div id="board" class="board" role="grid" aria-label="6 by 5 sunlit garden terrace channels"></div>
+    </section>
+
+    <footer class="footer-bar">
+      <div id="preview-bar" class="preview-bar" aria-live="polite">
+        Hover or focus any valve or stone diverter to preview flow before toggling.
+      </div>
+      <div class="legend-row" aria-label="Board legend and controls">
+        <span class="legend-item"><span class="swatch swatch--stone"></span>Stone (1)</span>
+        <span class="legend-item"><span class="swatch swatch--sand"></span>Sandstone (2)</span>
+        <span class="legend-item"><span class="swatch swatch--valve"></span>Valve</span>
+        <span class="legend-item"><span class="swatch swatch--diverter"></span>Diverter</span>
+        <span class="legend-item legend-item--keys">Arrows / Tab · Space · Z Undo · R Reset</span>
+      </div>
+    </footer>
+
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>

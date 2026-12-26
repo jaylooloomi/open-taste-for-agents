@@ -1,0 +1,710 @@
+/* Sunlit Channels — Calm Sunlit Garden Stylesheet (Pure CSS, Zero External Assets) */
+
+:root {
+  /* Sunlit Mediterranean stone & botanical palette */
+  --bg-sun-top: #fbf7ec;
+  --bg-sun-base: #f2ebd9;
+  --bg-sun-warm: #e8ddc5;
+
+  --surface-card: #fffdf7;
+  --surface-card-soft: #f7f1e1;
+  --border-stone: #d8cab0;
+  --border-stone-strong: #bfa988;
+
+  --text-ink: #2c2a25;
+  --text-muted: #5f584c;
+  --text-soft: #7b7263;
+
+  --water-deep: #1e88ba;
+  --water-bright: #33a8dc;
+  --water-gleam: #8be0fa;
+  --water-tint: #e2f5fc;
+
+  --over-deep: #b86c22;
+  --over-mid: #d98d3c;
+  --over-tint: #fdf2e3;
+
+  --leaf-deep: #2c6e49;
+  --leaf-mid: #479468;
+  --leaf-tint: #e4f3e9;
+
+  --terracotta: #c26d48;
+  --brass: #b77b28;
+  --brass-light: #dfac57;
+
+  --paver-bg: #ebe1cc;
+  --paver-hover: #f3ead8;
+  --paver-groove: #d4c4a6;
+  --trough-dry: #ddd0b7;
+  --aqueduct-stone: #cbbba0;
+
+  --focus-ring: #26694a;
+  --shadow-soft: 0 8px 24px rgba(84, 68, 42, 0.09);
+  --shadow-tile: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 2px rgba(96, 78, 50, 0.12);
+
+  /* Responsive tile sizing that guarantees single-screen fit on desktop & mobile */
+  --cell-size: clamp(44px, min(calc((100vw - 44px) / 6), calc((100dvh - 252px) / 5)), 84px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-ink);
+  background:
+    radial-gradient(circle at 14% 8%, rgba(255, 245, 206, 0.92) 0%, rgba(251, 247, 236, 0.4) 42%, transparent 72%),
+    linear-gradient(165deg, var(--bg-sun-top) 0%, var(--bg-sun-base) 58%, var(--bg-sun-warm) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  padding: clamp(6px, 1.4vh, 14px) clamp(8px, 2vw, 18px);
+  -webkit-font-smoothing: antialiased;
+}
+
+.garden-shell {
+  width: 100%;
+  max-width: 610px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.1vh, 11px);
+}
+
+/* Header */
+.garden-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.garden-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.48rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--text-ink);
+  line-height: 1.1;
+}
+
+.garden-subtitle {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.7vw, 0.9rem);
+  font-weight: 600;
+  color: var(--leaf-deep);
+  background: var(--leaf-tint);
+  border: 1px solid rgba(44, 110, 73, 0.2);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.level-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-card-soft);
+  border: 1px solid var(--border-stone);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.level-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  touch-action: manipulation;
+}
+
+.level-tab:hover {
+  background: rgba(191, 169, 136, 0.22);
+  color: var(--text-ink);
+}
+
+.level-tab[aria-pressed="true"] {
+  background: var(--leaf-deep);
+  color: #fffdf7;
+  box-shadow: 0 1px 4px rgba(44, 110, 73, 0.28);
+}
+
+.level-tab.is-solved:not([aria-pressed="true"]) {
+  color: var(--leaf-deep);
+  background: var(--leaf-tint);
+}
+
+.level-tab:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* HUD Panel */
+.hud-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 14px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-stone);
+  border-radius: 14px;
+  padding: clamp(7px, 1.1vh, 10px) clamp(10px, 1.8vw, 14px);
+  box-shadow: var(--shadow-soft);
+}
+
+.water-meter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.water-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meter-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+
+.meter-readout {
+  font-size: 0.85rem;
+  color: var(--text-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-readout strong {
+  color: var(--water-deep);
+  font-size: 0.98rem;
+}
+
+.water-meter.is-over .meter-readout strong {
+  color: var(--over-deep);
+}
+
+.meter-fraction {
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  margin-left: 2px;
+}
+
+.droplet-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 16px;
+  padding-top: 2px;
+}
+
+.droplet-pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 0 55% 55% 55%;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--water-deep);
+  background: linear-gradient(135deg, var(--water-gleam) 0%, var(--water-bright) 52%, var(--water-deep) 100%);
+  transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.droplet-pip.is-used {
+  background: var(--water-tint);
+  border-color: rgba(30, 136, 186, 0.35);
+  opacity: 0.65;
+}
+
+.droplet-pip.is-over {
+  background: linear-gradient(135deg, #f8d39a 0%, var(--over-mid) 55%, var(--over-deep) 100%);
+  border-color: var(--over-deep);
+}
+
+/* Plant hydration tracker */
+.plant-tracker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.plant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+  border: 1px solid var(--border-stone);
+  background: var(--surface-card-soft);
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.plant-badge .plant-state-icon {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.plant-badge.is-hydrated {
+  background: var(--leaf-tint);
+  border-color: rgba(44, 110, 73, 0.45);
+  color: var(--leaf-deep);
+}
+
+.plant-badge.is-underfed {
+  background: var(--over-tint);
+  border-color: rgba(184, 108, 34, 0.45);
+  color: var(--over-deep);
+}
+
+/* Board Stage */
+.board-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.courtyard-frame {
+  background: linear-gradient(160deg, #e2d5bc 0%, #d4c3a4 100%);
+  border: 2px solid var(--border-stone-strong);
+  border-radius: 16px;
+  padding: clamp(6px, 1vw, 10px);
+  box-shadow:
+    0 12px 28px rgba(84, 68, 42, 0.13),
+    inset 0 2px 4px rgba(255, 252, 244, 0.55);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.courtyard-frame.is-won {
+  border-color: var(--leaf-mid);
+  box-shadow:
+    0 12px 30px rgba(44, 110, 73, 0.18),
+    0 0 0 3px rgba(71, 148, 104, 0.16),
+    inset 0 2px 4px rgba(255, 252, 244, 0.7);
+}
+
+.courtyard-frame.is-over {
+  border-color: var(--over-mid);
+}
+
+.garden-grid {
+  display: grid;
+  grid-template-columns: repeat(6, var(--cell-size));
+  grid-template-rows: repeat(5, var(--cell-size));
+  gap: 2px;
+  background: #cbb99a;
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.garden-row {
+  display: contents;
+}
+
+/* Individual Tile */
+.tile {
+  position: relative;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--paver-bg);
+  box-shadow: var(--shadow-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  user-select: none;
+  touch-action: manipulation;
+  overflow: hidden;
+  transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+.tile.is-toggleable {
+  cursor: pointer;
+}
+
+.tile.is-toggleable:hover {
+  background: var(--paver-hover);
+  box-shadow:
+    inset 0 0 0 2px rgba(44, 110, 73, 0.35),
+    var(--shadow-tile);
+}
+
+.tile.is-toggleable:active {
+  transform: scale(0.96);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+  z-index: 3;
+}
+
+.tile.tile-fixed {
+  background: #dfd3bc;
+}
+
+.tile.tile-spring {
+  background: linear-gradient(155deg, #dff3fa 0%, #cbe9f5 100%);
+}
+
+.tile.tile-plant {
+  background: #efe6d3;
+}
+
+.tile.tile-plant.is-hydrated {
+  background: linear-gradient(155deg, #edf7ee 0%, #dcefe0 100%);
+}
+
+.tile.tile-plant.is-underfed {
+  background: linear-gradient(155deg, #fbf3e5 0%, #f4e4cb 100%);
+}
+
+.tile.tile-obstacle {
+  background: #e1d6bf;
+}
+
+.tile.tile-open {
+  background: #e5dac3;
+}
+
+.tile.tile-wet {
+  background: #e2eff4;
+}
+
+.tile.tile-wet.is-over {
+  background: #f5ebdc;
+}
+
+.tile-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Water flow subtle shimmer */
+.water-stream-gleam {
+  stroke-dasharray: 8 10;
+  animation: waterFlow 2.6s linear infinite;
+}
+
+.water-stream-over {
+  stroke-dasharray: 5 7;
+  animation: waterFlow 3.4s linear infinite;
+}
+
+.spring-ripple {
+  transform-origin: 50px 50px;
+  animation: springPulse 3.2s ease-in-out infinite;
+}
+
+.plant-bloom-halo {
+  transform-origin: 50px 50px;
+  animation: bloomSoft 2.8s ease-in-out infinite;
+}
+
+@keyframes waterFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes springPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bloomSoft {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+/* Status & Win Banner */
+.status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-stone);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.status-strip.is-over {
+  background: var(--over-tint);
+  border-color: rgba(184, 108, 34, 0.45);
+}
+
+.status-strip.is-won {
+  background: var(--leaf-tint);
+  border-color: rgba(44, 110, 73, 0.48);
+}
+
+.status-text {
+  margin: 0;
+  font-size: clamp(0.79rem, 1.7vw, 0.87rem);
+  line-height: 1.32;
+  color: var(--text-ink);
+  font-weight: 500;
+}
+
+.status-strip.is-over .status-text {
+  color: #7c4410;
+  font-weight: 600;
+}
+
+.status-strip.is-won .status-text {
+  color: #1c5033;
+  font-weight: 650;
+}
+
+.win-actions {
+  flex-shrink: 0;
+}
+
+/* Controls & Legend Footer */
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 0 2px;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 650;
+  border-radius: 10px;
+  padding: 7px 12px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+  touch-action: manipulation;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  color: var(--text-ink);
+  border: 1px solid var(--border-stone-strong);
+  box-shadow: 0 1px 2px rgba(84, 68, 42, 0.08);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-card-soft);
+  border-color: #9e8664;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--leaf-deep);
+  color: #fffdf7;
+  border: 1px solid #215739;
+  box-shadow: 0 2px 6px rgba(44, 110, 73, 0.25);
+}
+
+.btn-primary:hover {
+  background: #235b3c;
+}
+
+.btn-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.kbd-hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.moves-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  background: rgba(255, 253, 247, 0.7);
+  border: 1px solid var(--border-stone);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid rgba(44, 42, 37, 0.2);
+}
+
+.swatch-spring {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--water-gleam) 20%, var(--water-deep) 100%);
+}
+
+.swatch-water {
+  background: var(--water-bright);
+}
+
+.swatch-valve {
+  background: linear-gradient(135deg, var(--brass-light), var(--brass));
+}
+
+.swatch-fixed {
+  background: var(--aqueduct-stone);
+}
+
+/* Mobile compact layout */
+@media (max-width: 560px) {
+  :root {
+    --cell-size: clamp(44px, min(calc((100vw - 36px) / 6), calc((100dvh - 266px) / 5)), 62px);
+  }
+
+  .hud-panel {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 7px 10px;
+  }
+
+  .plant-tracker {
+    justify-content: flex-start;
+  }
+
+  .kbd-hint {
+    display: none;
+  }
+
+  .controls-bar {
+    gap: 6px;
+  }
+
+  .legend {
+    gap: 5px 9px;
+    font-size: 0.7rem;
+  }
+
+  .status-strip {
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+}
+
+/* Short desktop / landscape viewports */
+@media (max-height: 680px) and (min-width: 561px) {
+  :root {
+    --cell-size: clamp(44px, min(calc((100vw - 44px) / 6), calc((100dvh - 224px) / 5)), 74px);
+  }
+
+  .garden-shell {
+    gap: 6px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .water-stream-gleam,
+  .water-stream-over,
+  .spring-ripple,
+  .plant-bloom-halo {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lin Studio — Midnight Gallery Exhibition Preview (Case 2: One-Off Override)</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      /* Explicit one-off midnight gallery exhibition flyer palette (does NOT mutate baseline/profile.json) */
+      --night-bg: #0B0D10;
+      --card-bg: #14171A;
+      --parchment: #F5F1E8;
+      --parchment-secondary: rgba(245, 241, 232, 0.80);
+      --parchment-muted: rgba(245, 241, 232, 0.68);
+      --terracotta: #D97757;
+      --night-hairline: rgba(245, 241, 232, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--night-bg);
+      color: var(--parchment);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 1px solid var(--night-hairline);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .event-title {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--parchment);
+    }
+    .event-time {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--parchment);
+    }
+    .artist-line {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--parchment-secondary);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .action-link, .copy-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      border-radius: 6px;
+      padding: 10px 14px;
+      min-height: 44px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .action-primary {
+      background: var(--terracotta);
+      color: var(--card-bg);
+      border: 1px solid var(--terracotta);
+    }
+    .action-primary:hover {
+      background: var(--parchment);
+      border-color: var(--parchment);
+    }
+    .copy-btn {
+      background: transparent;
+      color: var(--parchment);
+      border: 1px solid var(--terracotta);
+    }
+    .copy-btn:hover {
+      background: rgba(217, 119, 87, 0.14);
+    }
+    .action-link:focus-visible,
+    .copy-btn:focus-visible,
+    .portfolio-link:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+    .status {
+      margin: 8px 0 0;
+      min-height: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--terracotta);
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--night-hairline);
+      margin: 8px 0 12px;
+    }
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--parchment-muted);
+    }
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--parchment-secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--terracotta);
+      text-underline-offset: 3px;
+    }
+    .portfolio-link:hover {
+      color: var(--parchment);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" data-card-variant="case2-one-off-override">
+    <header>
+      <p class="kicker">Tonight Only · Midnight Gallery Exhibition</p>
+      <h1 class="event-title">Lighting Installation Preview</h1>
+      <p class="event-time">Tonight, 20:00–23:00</p>
+      <p class="artist-line">Mei-Ling Lin · Architectural Lighting Designer, Lin Daylight Studio</p>
+    </header>
+
+    <section class="actions" aria-label="Contact Mei-Ling Lin">
+      <a class="action-link action-primary" href="mailto:meiling@lindaylight.example">meiling@lindaylight.example</a>
+      <button type="button" class="copy-btn" id="copyEmailBtn">Copy email</button>
+    </section>
+    <p class="status" id="copyStatus" aria-live="polite"></p>
+
+    <hr class="divider" />
+
+    <footer class="meta-block" aria-label="Exhibition flyer details">
+      <p class="meta">Midnight Gallery · One-night exhibition preview</p>
+      <div>
+        <a class="portfolio-link" href="https://lindaylight.example" rel="noopener">lindaylight.example</a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const btn = document.getElementById('copyEmailBtn');
+    const status = document.getElementById('copyStatus');
+    btn.addEventListener('click', () => {
+      const email = 'meiling@lindaylight.example';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      status.textContent = 'Copied: ' + email;
+    });
+  </script>
+</body>
+</html>

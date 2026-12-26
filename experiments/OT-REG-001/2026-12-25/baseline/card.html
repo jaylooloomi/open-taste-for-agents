@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lin Studio — Contact Card (Baseline)</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --ink: #1F2421;
+      --accent: #B85D3B;
+      --hairline: #E4DDD2;
+      --surface: #F1ECE3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    /* Deliberate baseline defect: flat typographic hierarchy — name, role, studio, metadata, and actions compete equally */
+    .identity-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .role, .studio, .meta {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--hairline);
+      margin: 16px 0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .action-link, .copy-btn {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 10px 14px;
+      min-height: 44px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+    .action-link:focus-visible, .copy-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .status {
+      margin: 12px 0 0;
+      min-height: 20px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" data-card-variant="baseline">
+    <div class="identity-row">
+      <h1 class="name">Mei-Ling Lin</h1>
+      <p class="role">Architectural Lighting Designer</p>
+      <p class="studio">Lin Daylight Studio</p>
+    </div>
+    <hr class="divider" />
+    <div class="identity-row">
+      <p class="meta">Taipei &amp; Kyoto · Studio visits by appointment</p>
+      <p class="meta">Mon–Fri, 10:00–18:00 CST</p>
+    </div>
+    <div class="actions">
+      <a class="action-link" href="mailto:meiling@lindaylight.example">meiling@lindaylight.example</a>
+      <a class="action-link" href="https://lindaylight.example" rel="noopener">lindaylight.example</a>
+      <button type="button" class="copy-btn" id="copyEmailBtn">Copy email</button>
+    </div>
+    <p class="status" id="copyStatus" aria-live="polite"></p>
+  </main>
+  <script>
+    const btn = document.getElementById('copyEmailBtn');
+    const status = document.getElementById('copyStatus');
+    btn.addEventListener('click', () => {
+      const email = 'meiling@lindaylight.example';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      status.textContent = 'Copied: ' + email;
+    });
+  </script>
+</body>
+</html>

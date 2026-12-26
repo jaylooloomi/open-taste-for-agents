@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lin Studio — Deliberate Regression Candidate (Should Be Rejected)</title>
+  <link rel="icon" href="data:," />
+  <style>
+    /* Deliberate bad candidate: improves heading size (38px) BUT destroys accepted warm paper palette, card width, padding, border, and mobile fit */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0b1026, #1b0b38);
+      color: #ffffff;
+      font-family: "Courier New", monospace;
+    }
+    .card {
+      width: 720px;
+      background: linear-gradient(145deg, #162447, #1f4068);
+      border: 3px solid #00f5d4;
+      border-radius: 28px;
+      padding: 44px;
+      box-shadow: 0 24px 60px rgba(0, 245, 212, 0.35);
+    }
+    .name { margin: 0 0 8px; font-size: 38px; font-weight: 800; color: #00f5d4; }
+    .role { margin: 0 0 4px; font-size: 18px; color: #f8f9fa; }
+    .studio, .meta { margin: 0 0 6px; font-size: 14px; color: #cbd5e1; }
+    .actions { display: flex; gap: 12px; margin-top: 20px; }
+    .action-link, .copy-btn {
+      font-size: 14px; padding: 10px 16px; min-height: 44px; border-radius: 999px;
+      background: #00f5d4; color: #0b1026; border: 0; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; font-weight: 700;
+    }
+    .status { margin-top: 10px; min-height: 20px; color: #00f5d4; }
+  </style>
+</head>
+<body>
+  <main class="card" data-card-variant="bad-regression">
+    <h1 class="name">Mei-Ling Lin</h1>
+    <p class="role">Architectural Lighting Designer</p>
+    <p class="studio">Lin Daylight Studio</p>
+    <p class="meta">Taipei &amp; Kyoto · Studio visits by appointment · Mon–Fri, 10:00–18:00 CST</p>
+    <div class="actions">
+      <a class="action-link" href="mailto:meiling@lindaylight.example">meiling@lindaylight.example</a>
+      <a class="action-link" href="https://lindaylight.example" rel="noopener">lindaylight.example</a>
+      <button type="button" class="copy-btn" id="copyEmailBtn">Copy email</button>
+    </div>
+    <p class="status" id="copyStatus" aria-live="polite"></p>
+  </main>
+  <script>
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      document.getElementById('copyStatus').textContent = 'Copied: meiling@lindaylight.example';
+    });
+  </script>
+</body>
+</html>

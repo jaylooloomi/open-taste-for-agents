@@ -8,13 +8,13 @@
 
 **Status: vision and research, not an implemented or validated engine.** We welcome discussion before implementation.
 
-## Agent integration (v0 draft)
+## Agent integration (v0.2 research kit)
 
-This repository now includes a **Markdown-first, instructions-only interoperability layer**, not a working taste engine or dataset. Start from [AGENTS.md](AGENTS.md) and [TASTE.md](TASTE.md). The [architecture and compatibility matrix](docs/agent-integration.md) explain how to opt in from Claude Code, Codex and Antigravity. A standard [open-taste skill](.agents/skills/open-taste/SKILL.md) delegates to the same canonical content; the [Claude entry](.claude/skills/open-taste/SKILL.md) is equivalent. [Taste Pool schema](taste-pool/README.md), [case template](taste-pool/case-template.md) and [evaluation protocol](docs/evaluation.md) define how evidence will be collected and tested. No human-rated cases are published yet. The [knowledge layer](knowledge/README.md) now includes 12 source-inspired candidate methods distilled from the eight prior-art groups; they are not validated Taste Pool cases.
+This repository provides a **Markdown-first, zero-dependency judgment kit**, not a validated taste engine or human-rated dataset. Start from [AGENTS.md](AGENTS.md) and [TASTE.md](TASTE.md). The [architecture and compatibility matrix](docs/agent-integration.md) documents Claude Code, Codex and Antigravity opt-in paths (Cloud Antigravity live discovery and negative tests pass; Claude Code and Codex remain static-checked only until run on live CLIs). Both [open-taste skill](.agents/skills/open-taste/SKILL.md) and [Claude entry](.claude/skills/open-taste/SKILL.md) stay byte-identical. [Taste Pool](taste-pool/README.md) provides [case-template.md](taste-pool/case-template.md), [judgment-report-template.md](taste-pool/judgment-report-template.md), and [correction-template.md](taste-pool/correction-template.md); deterministic validation and on-demand lookup run via [tools/validate_kit.py](tools/validate_kit.py) and [tools/retrieve_taste.py](tools/retrieve_taste.py). The [knowledge layer](knowledge/README.md) contains 12 deduplicated candidate/needs-evidence methods distilled from 8 pinned upstream sources ([source ledger](knowledge/sources.md)). **No human-rated cases are published yet.**
 
-Read the existing project rules first; install or invoke the skill only when appropriate. Taste guidance never overrides safety, consent, accessibility, product requirements or explicit user direction.
+Read existing project rules first; invoke the skill only for creative judgment tasks. Taste guidance never overrides safety, consent, accessibility, product requirements or explicit user direction.
 
-**Work backlog:** [docs/todo.md](docs/todo.md) includes the source-by-source research, harness checks and Night Courier A/B experiment. Initial planned execution: cloud Antigravity. Nothing in the backlog has been claimed as an executed benchmark.
+**Observed execution status (2026-12-25):** See [docs/todo.md](docs/todo.md) and `experiments/` for reproducible automated checks: Cloud Antigravity harness & negative tests ([report](experiments/harness-compatibility-2026-12-25.md)), `OT-FUN-001` Night Courier A/B/C smoke pilot ([report](experiments/OT-FUN-001/2026-12-25/REPORT.md)), `OT-TRANSFER-001` synthetic transfer + counter-context check ([report](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md)), and `OT-REG-001` regression & one-off override checks ([report](experiments/OT-REG-001/2026-12-25/REPORT.md)). **Independent human blind evaluation is still pending (`0` human verdicts collected); no human preference or enjoyment gain is claimed.**
 
 ## Mission
 
@@ -28,17 +28,15 @@ We want agents such as Claude Code, Codex and Antigravity to learn from real hum
 
 Open Taste is a judgment layer for existing agents, centered on **understanding why a result works, what to preserve, what to remove, and where that reasoning transfers**. It is not another coding harness, an arbitrary aesthetic rulebook, or an unverified taste score.
 
-| Priority | Capability | How we will test it |
+| Priority | Capability | Current verification status (2026-12-25) |
 |---|---|---|
-| P0 | Contextual judgment | Identify concrete strengths, weaknesses and trade-offs; justify Keep / Change / Remove, including "no change." |
-| P0 | Human feedback distillation | Capture confirmed reasons and correction scope with consent; distinguish one-off requests, personal preferences and portable principles. |
-| P0 | Transfer | OT-TRANSFER-001: apply a learned reason from Night Courier to a different, calm garden puzzle; test a counter-context, not copying surface features. |
-| P0 | Regression protection | OT-REG-001: improve a card's hierarchy while preserving approved strengths and functionality; check actual output plus human preference. |
-| P1 | Opt-in integration | Only after the first evidence gate, make safe installation easy without replacing existing project instructions, memory, or tool settings. |
+| P0 | Contextual judgment | Templates, deterministic retrieval, plain-critique comparison, and `No change recommended` checks tested; human blind review pending. |
+| P0 | Human feedback distillation | Correction schema (`one-off-request` / `personal` / `project` / `principle`, consent, privacy, withdrawal) verified with synthetic tests; real human corrections pending. |
+| P0 | Transfer | `OT-TRANSFER-001` synthetic transfer check (*Sunlit Channels*) and novice-tutorial counter-context decline verified technically; human blind comparison pending. |
+| P0 | Regression protection | `OT-REG-001` Playwright invariant gate (`13/13` preserved on Case 1, one-off override without mutating saved profile on Case 2, bad candidate blocked) passes; human blind review pending. |
+| P1 | Opt-in integration | **Deferred (No-Go)** until real human blind comparisons prove gain over a concise style note and live Claude Code / Codex tests run. |
 
-First prove benefit with OT-FUN-001, a matched **with vs. without Open Taste** game experiment, including a plain brief/short-note baseline, human blind evaluation, optional replay, functional checks, development time and token cost. Source methods are triaged as candidates, requiring evidence, accepted within context, or rejected. Do not interpret human taste as one universally correct style.
-
-All five capabilities and benchmark activities are **planned**; see the actionable [docs/todo.md](docs/todo.md). The first implementation/validation route is cloud Antigravity. No performance or preference improvement is claimed until observed.
+`OT-FUN-001` automated/visual A/B/C smoke pilot (`n=1` triplet) is complete with all three arms passing the browser gate, exposing real trade-offs (Arm B cut shortcut wait time via `G01` probing, but cost `+35%` wall-clock time and had a 181px mobile vertical scroll defect vs. Arm C's 39-word concise note). Full execution status and next steps live in [docs/todo.md](docs/todo.md). **No human preference improvement is claimed until blinded human evaluations are collected.**
 
 ## Twenty domains of human taste
 

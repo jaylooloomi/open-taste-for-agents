@@ -1,0 +1,20 @@
+{
+  "profile_id": "SYN-LIN-STUDIO-PROFILE",
+  "scope": "project-preference",
+  "confirmation_status": "confirmed",
+  "privacy_tier": "synthetic-exercise",
+  "accepted_invariants": {
+    "paper_bg": "#FAF7F2",
+    "surface_bg": "#F1ECE3",
+    "ink_color": "#1F2421",
+    "accent_color": "#B85D3B",
+    "hairline_border": "#E4DDD2",
+    "display_font": "Georgia",
+    "body_font": "system-ui",
+    "max_width_px": 460,
+    "card_padding_px": 28,
+    "border_radius_px": 10,
+    "required_controls": ["mailto link", "portfolio link", "Copy email button with aria-live status"]
+  },
+  "note": "Saved daytime studio card preferences. One-off contradictory briefs must NOT mutate this file."
+}

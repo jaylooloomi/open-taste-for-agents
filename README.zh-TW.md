@@ -8,13 +8,13 @@
 
 **狀態：願景與研究階段，並非已完成實作或驗證的品味引擎。**
 
-## Agent 接入（v0 草案）
+## Agent 接入（v0.2 研究套件）
 
-以 Markdown 與既有 Harness 機制為核心，不另造載入器。從 [AGENTS.md](AGENTS.md) 與 [TASTE.md](TASTE.md) 開始；[架構與相容性表](docs/agent-integration.md) 規劃 Claude Code、Codex、Antigravity 接入方式。[共通 open-taste Skill](.agents/skills/open-taste/SKILL.md) 和 [Claude 相容入口](.claude/skills/open-taste/SKILL.md) 共用相同核心內容；[Taste Pool 規格](taste-pool/README.md)、[案例模板](taste-pool/case-template.md)、[驗收流程](docs/evaluation.md) 定義證據如何蒐集與比較。[知識層](knowledge/README.md) 已有從八種公開先例萃取的 12 種候選方法；尚無本專案真人評價案例或三家實機驗證。
+以 Markdown 與零依賴工具為核心，不另造重型引擎。從 [AGENTS.md](AGENTS.md) 與 [TASTE.md](TASTE.md) 開始；[架構與相容性表](docs/agent-integration.md) 記錄 Claude Code、Codex、Antigravity 接入狀態（雲端 Antigravity 已完成實機探索與負面測試；Claude Code 與 Codex 目前僅完成靜態相容檢查，尚未在兩家實機 CLI 驗證）。[共通 open-taste Skill](.agents/skills/open-taste/SKILL.md) 與 [Claude 相容入口](.claude/skills/open-taste/SKILL.md) 保持位元組一致；[Taste Pool](taste-pool/README.md) 提供 [案例模板](taste-pool/case-template.md)、[判斷報告模板](taste-pool/judgment-report-template.md) 與 [真人修正模板](taste-pool/correction-template.md)，並可透過 [tools/validate_kit.py](tools/validate_kit.py) 與 [tools/retrieve_taste.py](tools/retrieve_taste.py) 執行確定性驗證與按需載入。[知識層](knowledge/README.md) 已完成八個公開先例的固定版本稽核與去重沉澱，共 12 種候選／待證方法，完整來源、授權與拒絕清單見 [來源分流總表](knowledge/sources.md)。**目前尚無公開真人評價案例。**
 
-先讀既有專案指令，再按任務載入 Skill。品味指引不得蓋過安全、同意、無障礙、產品需求或使用者本次明確指令。
+先讀既有專案指令，僅於創意判斷任務按需載入 Skill。品味指引不得蓋過安全、同意、無障礙、產品需求或使用者本次明確指令。
 
-**執行待辦：** [docs/todo.md](docs/todo.md) 包含逐一研究先例、三家接入驗證與《夜間快遞》A/B 對照測試。預計先交由雲端 Antigravity 執行；這些待辦尚未完成實驗。
+**實測進度（2026-12-25）：** 完整證據見 [docs/todo.md](docs/todo.md) 與 `experiments/`——已完成雲端 Antigravity 接入與負面測試（[報告](experiments/harness-compatibility-2026-12-25.md)）、`OT-FUN-001`《夜間快遞》A/B/C 煙霧對照實驗（[報告](experiments/OT-FUN-001/2026-12-25/REPORT.md)）、`OT-TRANSFER-001` 合成跨情境遷移與反例情境檢查（[報告](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md)）及 `OT-REG-001` 退化與單次覆蓋驗收（[報告](experiments/OT-REG-001/2026-12-25/REPORT.md)）。**獨立真人盲測均待完成（目前 0 筆真人評審），不得宣稱人類偏好或趣味增益。**
 
 ## 核心價值
 
@@ -33,17 +33,15 @@
 
 Open Taste 是既有 Agent 的品味判斷層，核心是 **知道成果為什麼好、什麼值得保留、什麼應該刪掉，以及何時可以把經驗遷移到另一個情境。** 不是另一套 Coding Harness、萬用美學規則或尚未驗證的品味分數。
 
-| 優先順序 | 能力 | 驗收方式 |
+| 優先順序 | 能力 | 目前驗收狀態（2026-12-25） |
 |---|---|---|
-| P0 | 情境化品味判斷 | 具體指出優點、問題及取捨，說明保留／修改／刪除，也允許不修改。 |
-| P0 | 真人回饋沉澱 | 在同意的範圍內保留真人確認的理由及修正，區分單次指示、個人偏好與可轉移原則。 |
-| P0 | 跨情境遷移 | OT-TRANSFER-001：把《夜間快遞》學到的理由帶到不同節奏的花園解謎遊戲，驗證適用範圍與反例，而非抄造型。 |
-| P0 | 防止品味退化 | OT-REG-001：改善名片的視覺層級，同時保留原本已核准的優點及功能，觀察實際成果與真人偏好。 |
-| P1 | 一鍵選擇接入 | 第一輪增益驗證後，簡化安裝，不覆蓋專案已有指令、記憶或工具權限。 |
+| P0 | 情境化品味判斷 | 已完成模板、按需載入、純文字對照批評與「不建議修改」檢查；真人盲評待補。 |
+| P0 | 真人回饋沉澱 | 已以合成測試驗證四類作用範圍、同意、隱私隔離與撤回機制；真實真人修正紀錄待補。 |
+| P0 | 跨情境遷移 | `OT-TRANSFER-001`（《Sunlit Channels》合成遷移＋銀髮新手教學反例拒絕）已完成技術與視覺驗收；真人盲評待補。 |
+| P0 | 防止品味退化 | `OT-REG-001` Playwright 不變量閘門通過（Case 1 保留 13/13 優點並改善層級、Case 2 單次深色覆蓋不汙染舊設定、刻意退化版本遭阻擋）；真人盲評待補。 |
+| P1 | 一鍵選擇接入 | **依停止規則暫緩（No-Go）**：在真人盲測跨過簡短風格說明基線門檻及完成三家實機驗證前，不盲目開發安裝器或引擎。 |
 
-先完成 OT-FUN-001；以同一題、同等資源比較**使用與不使用 Open Taste** 的遊戲成果，可另加一般短風格說明組作為強基線。核對真人盲評、實際重玩、功能、開發時間與 Token 成本。先例方法依候選、待證、情境內已驗證、拒絕區分，不把人類品味誤解成唯一正確的風格。
-
-以上五項能力與驗收皆是**規劃中**，完整執行步驟見 [docs/todo.md](docs/todo.md)。後續以雲端 Antigravity 為第一條執行／驗收路徑；尚未取得真人偏好增益證據。
+`OT-FUN-001` 自動化／視覺煙霧對照（1 組 A/B/C）三組皆通過瀏覽器功能閘門，同時揭露真實取捨：B 組（僅用候選方法層）藉 `G01` 軌跡分析削減 40% 捷徑等待時間，但耗時多 35% 且手機版出現 181px 垂直捲動溢位與局部文字重疊，而 39 字簡短風格說明組（C 組）呈現極為乾淨的單屏介面。完整紀錄見 [docs/todo.md](docs/todo.md)；**尚未取得真人偏好增益證據。**
 
 ## 20 種 Taste
 

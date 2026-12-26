@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Night Courier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell" aria-label="Night Courier Game">
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="brand-lantern" aria-hidden="true"></span>
+        <div>
+          <h1>Night Courier</h1>
+          <p class="subtitle">Deliver 3 parcels before midnight</p>
+        </div>
+      </div>
+
+      <div class="hud-metrics" role="status" aria-label="Game status">
+        <div class="metric-card timer-card" id="timer-card">
+          <span class="metric-label">Time Left</span>
+          <span class="metric-value" id="timer-value">90.0s</span>
+        </div>
+
+        <div class="metric-card parcels-card">
+          <span class="metric-label">Parcels</span>
+          <div class="parcel-pills" id="parcel-pills" aria-label="Parcel progress">
+            <span class="parcel-pill active" data-parcel="1">1</span>
+            <span class="parcel-pill" data-parcel="2">2</span>
+            <span class="parcel-pill" data-parcel="3">3</span>
+          </div>
+        </div>
+
+        <div class="metric-card objective-card">
+          <span class="metric-label">Next Drop-off</span>
+          <span class="metric-value objective-text" id="objective-text">#1 Moon Bakery</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-restart" id="hud-restart-btn" aria-label="Restart round">
+        Restart
+      </button>
+    </header>
+
+    <section class="play-layout">
+      <div class="stage-wrap">
+        <canvas
+          id="game-canvas"
+          width="900"
+          height="540"
+          role="img"
+          aria-label="Night Courier town map showing safe outer lantern streets, shorter inner alleys with changing gates and night sweepers, the courier, and parcel drop-off locations."
+        ></canvas>
+
+        <div class="feedback-bar" id="feedback-bar" role="status" aria-live="polite">
+          Take the safe Lantern Boulevard or time the shorter inner alleys.
+        </div>
+
+        <div class="result-overlay hidden" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="result-card">
+            <p class="result-eyebrow" id="result-eyebrow">SHIFT COMPLETE</p>
+            <h2 id="result-title">All Parcels Delivered!</h2>
+            <p class="result-summary" id="result-summary"></p>
+            <dl class="result-stats" id="result-stats"></dl>
+            <button type="button" class="btn-primary" id="overlay-restart-btn">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel" aria-label="Controls and route legend">
+        <div class="controls-card">
+          <h2 class="panel-heading">Controls</h2>
+          <div class="dpad" role="group" aria-label="Directional movement controls">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">
+              <span aria-hidden="true">&#9650;</span>
+            </button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">
+              <span aria-hidden="true">&#9664;</span>
+            </button>
+            <div class="dpad-center" aria-hidden="true"></div>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">
+              <span aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">
+              <span aria-hidden="true">&#9660;</span>
+            </button>
+          </div>
+          <p class="controls-hint">
+            Arrow keys / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move &middot; <kbd>R</kbd> to restart
+          </p>
+        </div>
+
+        <div class="legend-card">
+          <h2 class="panel-heading">Town Guide</h2>
+          <ul class="legend-list">
+            <li>
+              <span class="swatch swatch-safe" aria-hidden="true"></span>
+              <span><strong>Safe Boulevard</strong> &mdash; longer, always clear</span>
+            </li>
+            <li>
+              <span class="swatch swatch-alley" aria-hidden="true"></span>
+              <span><strong>Shortcut Alley</strong> &mdash; shorter, shifting obstacles</span>
+            </li>
+            <li>
+              <span class="swatch swatch-gate" aria-hidden="true"></span>
+              <span><strong>Roadwork Gate</strong> &mdash; open, warning blink, closed</span>
+            </li>
+            <li>
+              <span class="swatch swatch-sweeper" aria-hidden="true"></span>
+              <span><strong>Night Sweeper</strong> &mdash; patrols across alley; bumping stalls you</span>
+            </li>
+            <li>
+              <span class="swatch swatch-target" aria-hidden="true"></span>
+              <span><strong>Glowing Porch</strong> &mdash; active parcel drop-off</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
