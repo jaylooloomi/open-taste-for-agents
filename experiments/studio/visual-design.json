@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "load_kit": true,
+  "domain": "visual-design",
+  "canonical_files": [
+    "TASTE.md",
+    "knowledge/README.md",
+    "knowledge/visual-design.md",
+    "taste-pool/README.md"
+  ],
+  "methods": [
+    {
+      "id": "D01",
+      "title": "Diagnose the moment, not the adjective",
+      "triage_status": "candidate",
+      "file": "knowledge/visual-design.md",
+      "applicability": "UI screens, cards, dashboards, game HUDs, and landing layouts where comprehension and interaction clarity matter.",
+      "counterexample": "Expressive editorial posters or art pieces that intentionally cultivate visual ambiguity or layered density; also distinct from formal WCAG compliance audits (accessibility is a hard constraint, not an aesthetic preference)."
+    },
+    {
+      "id": "D02",
+      "title": "Intentional details and absence",
+      "triage_status": "candidate",
+      "file": "knowledge/visual-design.md",
+      "applicability": "Refining existing interfaces, editorial cards, or compact game HUDs where adding elements often degrades clarity.",
+      "counterexample": "High-density pro tools (e.g., trading desks, DAWs) or celebratory festival posters where information density or visual exuberance is an explicit user goal."
+    },
+    {
+      "id": "D03",
+      "title": "Compare separate quality dimensions",
+      "triage_status": "candidate",
+      "file": "knowledge/visual-design.md",
+      "applicability": "Visual A/B comparisons, graphic layouts, UI redesign reviews, and regression checks (`OT-REG-001`).",
+      "counterexample": "Rapid solo sketching where breaking down 9 axes adds overhead without informing a real decision; also graphic-design panel findings do not automatically generalize to interactive UX or different cultural audiences."
+    },
+    {
+      "id": "D04",
+      "title": "Transfer a principle, not surface style",
+      "triage_status": "candidate",
+      "file": "knowledge/visual-design.md",
+      "applicability": "Cross-project design adaptation, cross-context transfer (`OT-TRANSFER-001`), and before/after UI regression inspection (`OT-REG-001`).",
+      "counterexample": "Strict brand-consistency tasks where exact adherence to an existing design system's surface tokens IS the explicit requirement."
+    }
+  ],
+  "cases": [],
+  "skipped_records": [],
+  "evidence_boundary": "Source-derived methods only; no approved human-reviewed Taste Pool cases matched."
+}

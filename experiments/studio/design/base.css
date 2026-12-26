@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+article{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;isolation:isolate;overflow:hidden;padding:22px;color:#173551;background:#e1edfa;border-radius:12px;width:100%;min-height:280px;font:17px/1.55 "Noto Sans CJK TC",sans-serif;gap:10px}
+article header{font:bold 13px/1.6 "Noto Sans CJK TC",sans-serif;letter-spacing:.08em}
+article strong{font-size:25px}
+article footer{font-size:15px}
+.trip{border-top:8px solid #1e4580}
+.trip footer{border-top:1px dashed;padding-top:10px;width:100%}
+.poster{background:#551b42;color:#ffebcc;align-items:center;text-align:center;font-family:"Noto Serif CJK TC",serif}
+.poster:before{content:"";position:absolute;width:200px;height:200px;right:-65px;top:-100px;border:15px double #ffb88b;border-radius:100%;z-index:-1}
+.poster:nth-child(1){border-radius:0}
+.metric{background:#15382f;color:#e1ffdc}
+.metric header{color:#a2e1cb}
+.metric strong{font-size:29px}
+.notice{background:#fff5d8;color:#503006;border-left:6px solid #915212}
+.notice header{border:1px solid;padding:3px 8px;border-radius:12px}
+.agenda{background:#fcfaf5;color:#322e52;border:1px solid #b4aad8}
+.agenda header{border-bottom:2px solid;padding-bottom:8px;width:100%}
+.agenda strong{font-size:21px}
+.label{background:#eae3d0;color:#43382a;font-family:"Noto Serif CJK TC",serif;outline:1px solid #93856a;outline-offset:-10px;align-items:center;text-align:center}
+.label strong{letter-spacing:.1em;font-size:28px}
+.v6,.v6.poster{background:#eee7dc;color:#503522}
+.v6:before{display:none}
+.v6 strong{letter-spacing:.2em}

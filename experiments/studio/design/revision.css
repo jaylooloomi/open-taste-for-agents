@@ -1,0 +1,47 @@
+/* Restrict each intervention to the reviewed context. */
+.r.v0 strong{font-size:35px}
+.r:is(.v1,.v2,.v8,.v26,.v29) strong{font-size:18px;font-weight:500}
+.r:is(.v1,.v2,.v8,.v26,.v29) span{font-weight:700;font-size:25px}
+.r.v2 span{font:700 24px/1.6 monospace;letter-spacing:.08em;border:2px dashed;padding:4px 8px}
+.r.v3 span{background:#173551;color:white;padding:4px 12px;font-weight:700}
+.r.v4 span{border-left:4px solid #1e4580;padding-left:10px;font-size:20px}
+.r.poster:not(.v6):before{top:-170px;right:-65px}
+.r.poster:not(.v6){padding-top:46px;border-radius:0}
+.r.v5 span{font:700 30px/1.4 system-ui;color:#ffc589}
+.r.v5{background:repeating-linear-gradient(60deg,transparent 0 7px,#f8be8a 7px 9px) bottom/100% 20px no-repeat,#551b42}
+.r.v7{align-items:flex-start;padding-left:28px}
+.r.v7 strong{font-size:32px}
+.r.v7 span{border-top:1px solid;padding-top:8px;font-size:19px}
+.r.v8 span{font:700 38px/1.4 system-ui;color:#ffdd9d}
+.r.v9 :is(span,footer){border:1px solid #c599b5;padding:4px 14px;font:17px/1.4 system-ui}
+.r:is(.v10,.v11) strong{font-size:20px}
+.r:is(.v10,.v11) footer{font:bold 32px/1.5 system-ui;order:-1}
+.r:is(.v10,.v11) header{order:-2}
+.r:is(.v10,.v11) strong{width:100%;border-top:7px solid;border-image:linear-gradient(to right,#c3f798 var(--ratio),#719086 var(--ratio)) 1;padding-top:10px}
+.v10{--ratio:82%}.v11{--ratio:80%}
+.r.v12 footer{font-weight:700;border:1px solid #b7dcc2;border-radius:20px;padding:4px 10px}
+.r.v13 :is(strong,span,footer){font:18px/1.8 monospace;width:100%;padding-bottom:4px;border-bottom:5px solid;border-image:linear-gradient(to right,#c3f798 var(--n),transparent var(--n)) 1}
+.v13 strong{--n:56.25%}.v13 span{--n:100%}.v13 footer{--n:77.5%}
+.r.v15 span{font-weight:700;border-bottom:2px solid}
+.r.v15 strong{font-size:20px}
+.r.v16 header{border:0;padding:0}
+.r.v16 span{font:bold 24px/1.4 system-ui}
+.r.v16 footer{border-top:1px solid;padding-top:9px}
+.r.v17 footer,.r.v19 footer{font-weight:bold;font-size:19px}
+.r.v17 footer:before{content:'→ ';font-weight:bold}
+.r.v18 :is(strong,span){font:20px/1.4 monospace;border-bottom:1px solid;padding:5px 0;width:100%}
+.r.v19 span{font-size:14px}
+.r.v20 :is(strong,span,footer){font:18px/1.8 monospace;position:relative;padding-left:24px}
+.r.v20 :is(strong,span,footer):before{content:'';position:absolute;left:0;top:12px;background:#493c81;border-radius:50%;width:10px;height:10px}
+.r.v20 :is(strong,span):after{content:'';width:1px;position:absolute;top:22px;left:4px;background:#493c81;height:34px}
+.r.v21 :is(span,footer){font:20px/1.6 monospace;letter-spacing:.04em;border-left:5px solid #6e5aa0;padding-left:10px}
+.r.v22 strong{font:17px/1.55 system-ui}
+.r.v22 span{background:#453565;padding:3px 10px;color:white;font-weight:700}
+.r.v23 footer{font:bold 18px/1.6 system-ui;text-decoration:underline;text-underline-offset:5px}
+.r.v24 :is(strong,span,footer){font:19px/1.65 monospace;text-align:center;width:100%;border-bottom:1px solid #b4aad8;white-space:pre}
+.r.v26 span{border-block:1px solid;padding:4px 10px}
+.r.v27{align-items:flex-start;padding-left:32px}
+.r.v27 span{font-weight:700}
+.r.v27 footer{border-top:1px solid;padding-top:8px}
+.r.v28 span{border:2px solid;padding:5px;font-weight:bold;font-size:18px}
+.r.v29 span{font:bold 44px/1.4 system-ui}
