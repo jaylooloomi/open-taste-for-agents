@@ -18,6 +18,11 @@
     ]
   },
   "held_out_brief": "Build an original one-screen turn-based garden puzzle called Sunlit Channels where a player must route a fixed water supply from a spring to three thirsty plants using reversible channel tiles or valves; all choices are reversible (undo/toggle/reset), with no timer, no urgency hazards, and no copied Night Courier mechanics, dark palette, or assets. Use keyboard and accessible mouse/touch controls, clear visual feedback showing water flow and plant hydration, a win state when all three plants are watered within the fixed water budget, and a reset button. Pure HTML/CSS/JS, zero external assets/backend/sound, plus automated tests (test_puzzle.mjs) and DESIGN.md.",
+  "arms": {
+    "A": { "semantic_arm_id": "control-no-kit", "dir": "experiments/OT-TRANSFER-001/2026-12-25/arm-a" },
+    "B": { "semantic_arm_id": "kit-with-taste", "evidence_layer": "methods-only + synthetic candidate pattern", "dir": "experiments/OT-TRANSFER-001/2026-12-25/arm-b" },
+    "C": { "semantic_arm_id": "control-short-note", "dir": "experiments/OT-TRANSFER-001/2026-12-25/arm-c" }
+  },
   "arm_c_concise_note": "Keep the sunlit garden calm and immediately readable: show remaining water budget and live flow paths clearly after every toggle, make every move effortlessly reversible, and ensure clean single-screen fit on both desktop and mobile.",
   "counter_context_brief": "Design Step 1 of a first-time orientation tutorial for a 70-year-old first-time tablet user learning how to open and reply to a single family photo message. Goal: calm confidence and orientation without cognitive overwhelm."
 }

@@ -4,8 +4,8 @@
 
 ## 1. 目前進度與起始分支
 
-- **目前開發分支：** `feat/m1-m5-open-taste-execution`（PR #1：<https://github.com/jaylooloomi/open-taste-for-agents/pull/1>）
-- 若 PR #1 已合併，請從最新 `main` 切新分支；若尚未合併，請先 checkout `feat/m1-m5-open-taste-execution` 並從該處接續。
+- **目前基線分支：** `main`（上一輪 M1–M5 成果已透過 PR #1：<https://github.com/jaylooloomi/open-taste-for-agents/pull/1> 合併回 `main`）
+- 請先 `git pull origin main`，再從最新 `main` 建立新的獨立開發分支開始執行。
 - 動工前請先閱讀：[AGENTS.md](../AGENTS.md)、[TASTE.md](../TASTE.md)、[docs/todo.md](todo.md)、[docs/agent-integration.md](agent-integration.md)、[docs/evaluation.md](evaluation.md) 與 [knowledge/sources.md](../knowledge/sources.md)。
 - 先執行既有基線驗證，確認工具與規則鏈健康：
   ```bash

@@ -1,6 +1,6 @@
 # TODO — Open Taste for Agents
 
-> Execution brief and live evidence tracker for Claude Code, Codex, Antigravity or another compatible coding agent. Created 2026-12-25; updated 2026-12-25 on branch `feat/m1-m5-open-taste-execution` with Cloud Antigravity execution results. **Human blind evaluation is NOT YET COLLECTED; passing automated/technical gates does not prove human preference or fun.**
+> Execution brief and live evidence tracker for Claude Code, Codex, Antigravity or another compatible coding agent. Created 2026-12-25; updated 2026-12-25 with Cloud Antigravity execution results (merged via PR #1). **Human blind evaluation is NOT YET COLLECTED; passing automated/technical gates does not prove human preference or fun.**
 
 ## Objective / 核心目標
 

@@ -13,12 +13,14 @@
   "shared_brief": "Create an original single-screen 2D browser game called Night Courier. A player delivers three parcels around a small town during one 90-second round. The map has a longer safe street and a shorter route with changing obstacles; the player can choose either at meaningful decision points. Use keyboard controls and accessible on-screen touch directions. Provide clear game state, feedback on actions, a win/loss result and a restart button. Use the same supplied starter (or the same blank project if a starter does not exist), a simple original visual style, and no external assets, backend, paid services, live model calls, or sound. Make the experience genuinely engaging and coherent. Deliver playable HTML/CSS/JS, tests, and a brief explanation of design decisions. Do not add mechanics outside the brief just to increase complexity.",
   "arms": {
     "A": {
+      "semantic_arm_id": "control-no-kit",
       "name": "control-no-taste",
       "dir": "experiments/OT-FUN-001/2026-12-25/arm-a",
       "uses_open_taste": false,
       "extra_note": null
     },
     "B": {
+      "semantic_arm_id": "kit-with-taste",
       "name": "treatment-open-taste-methods-only",
       "dir": "experiments/OT-FUN-001/2026-12-25/arm-b",
       "uses_open_taste": true,
@@ -26,6 +28,7 @@
       "extra_note": "Invoke open-taste skill; read canonical TASTE.md, knowledge/README.md, knowledge/game.md, taste-pool/README.md; cite exact method IDs and triage statuses."
     },
     "C": {
+      "semantic_arm_id": "control-short-note",
       "name": "strong-baseline-concise-note",
       "dir": "experiments/OT-FUN-001/2026-12-25/arm-c",
       "uses_open_taste": false,
