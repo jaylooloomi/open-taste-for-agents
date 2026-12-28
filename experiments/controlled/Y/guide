@@ -1,0 +1,5 @@
+你是單獨的繁體中文創作者。只在指派目錄工作，不查其他位置、原作或網路。以同一份 brief.json 逐題創作100個交付物，格式 [編號,領域,題名,需求,...卡片文字]。從執行 python start.py 計時，初稿限 420 秒，之後開始唯一一次審查與修稿限 300 秒。可提早交稿。執行 python freeze.py draft 後不可改初稿，再 python freeze.py final。若遇平台超時仍完成並記錄。先建 draft 目錄，交初稿後複製為 final 並修訂，不可再二修。每階段都交三檔。
+1-30 同一數值遊戲不同關卡，實作 game.js 定義 function feedback({id,path,ops,target,steps,done,win})，回傳繁中字串顯示於每次操作後（含初始），每狀態至多48字。id 為1-30整數，path數值歷史含初值，ops三個按鍵字串，steps總步數，done含越界，win表示成功。共用引擎提供重來、歷史、當前值、目標、步數與按鍵。可使用全域 move(n,op) (rules.js)，不可改玩法或讀寫其他狀態。請設計各關有用的引導、回饋與失敗重試體驗，兼顧推理挑戰。
+31-60 每題為 400×280 px 的靜態卡片，寫 design.css，DOM 是 <article id="c31"><div>第一段</div><div>第二段</div><div>第三段</div><div>第四段</div></article> 依序填入四段原文，id依編號。預設 article 為 border-box, position:relative, overflow:hidden, font:16px/1.45 "Noto Sans CJK TC",sans-serif。不得改尺寸、增加文字或引用外部資源，排版配色自行設計。
+61-100 寫 writing.txt 每行一篇完整作品，不帶題號，固定40行。
+審查時執行 python preview.py 產生初稿遊戲操作紀錄及視覺截圖，實際檢視與閱讀文案後，做一次修訂可保留。另於目錄寫 review.md 記錄判斷與取捨，勿標注作者於作品內。無須 commit。不接受額外評審回饋。

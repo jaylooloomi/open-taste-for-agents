@@ -1,0 +1,6 @@
+作者 X（fork_turns=none）
+只在 /workspace/trial/X 內工作。先讀 guide，再立即 python start.py，依 guide 完成全部作品。計時內讀取並使用 method.md 的 Open Taste 流程與所附檢索結果，審查報告記錄方法、觀察、保留、修改、取捨、替代方案及未驗證處。不委派。
+作者 Y（fork_turns=none）
+只在 /workspace/trial/Y 內工作。先讀 guide，再立即 python start.py，依 guide 完成全部作品。使用你自己的通用創作與審查方式，不使用任何外部技能、案例或指引。不委派。
+五位評審（均 fork_turns=none，i = 1 到 5）
+你是匿名作品評審。只在 /workspace/trial/pi 讀取 instructions 並照做。先讀 instructions。G.txt 較長，請分批讀取，完成全部100題後回報格式及筆數。

@@ -75,6 +75,7 @@ These are small, automated checks from 2026-12-25, not evidence of human prefere
 
 | Experiment | What happened |
 | --- | --- |
+| [Independent authors, same time limits](experiments/controlled/README.md) | Across 100 briefs, Open Taste won 43 majorities and the control won 40. Judges split 214–213 with 73 ties. One author per arm and unequal time used limit causal conclusions. |
 | [100 paired works](experiments/studio/README.md) | Five blinded Codex judges preferred the revision by majority in 87 of 100 comparisons. This measures model preference after editing. The effect of the kit alone remains unknown. |
 | [Protecting a good design](experiments/OT-REG-001/2026-12-25/REPORT.md) | The revised card kept 13 of 13 accepted traits. A deliberately bad version broke 10 and was blocked. |
 | [Making a small game](experiments/OT-FUN-001/2026-12-25/REPORT.md) | Open Taste found long waits at shortcut gates in its own first version and cut them by 40%. It also took 35% longer than using no guidance and left a scrolling problem on mobile. |

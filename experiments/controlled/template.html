@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><link rel="icon" href="data:,"><meta name=viewport content="width=device-width,initial-scale=1"><title>等時限對照研究｜100 組作品</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui;color:#1c343e;background:#f4f3ed;max-width:1100px;margin:3% auto;padding:0 20px}small{letter-spacing:2px}h1{margin:8px 0}strong{color:#08645b}table{width:100%;background:white;border-collapse:collapse}td,th{padding:9px;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}th{background:#13343d;color:white}section{overflow:auto}input,select,button{font:inherit;padding:6px;border:1px solid #829698;border-radius:6px;max-width:100%;margin:2px}button,select{cursor:pointer}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{min-width:0;background:white;padding:15px;border-radius:12px}blockquote{font-size:21px;margin:8px 0}figure{margin:auto;aspect-ratio:400/280;width:100%;max-width:400px;background-size:300% 1000%}aside{padding:15px 0}h3{margin:0 0 8px}#reason p{border-bottom:1px solid #ccd4cf;padding:8px 0} @media(max-width:760px){main{grid-template-columns:1fr}body{padding:0 10px}}
+</style>
+<small>CODEX　/　對照實驗 02</small><h1>同一份需求，兩組獨立創作</h1>
+<p id="net"></p><section><table><thead><tr><th>領域</th><th>題數</th><th>工具勝</th><th>對照勝</th><th>平手</th><th>皆不宜</th><th>無多數</th><th>淨勝差</th></tr></thead><tbody id="stats"></tbody></table></section>
+<p>500 票中工具組 214、對照組 213、平手 73。工具組實際用時 452 秒，對照組 320 秒。五位評審在視覺均較常選工具組，在文案均較常選對照組。</p><p>每組一位新作者，初稿限 420 秒，修稿一次限 300 秒。五位新 Codex 評審各評全部作品，三票才構成多數。淨勝差為兩組勝場之差除以組內題數。評審只看定稿，結果限於這兩位作者和這批需求，無法排除作者差異。</p>
+<select id="domain"><option value="">所有領域</option><option>遊戲</option><option>視覺</option><option>文案</option></select>
+<select id="result"><option value="">所有結果</option><option>工具組</option><option>對照組</option><option>平手</option><option>皆不宜</option><option>無多數</option></select>
+<button id="prev">←</button><select id="pick"></select><button id="next">→</button>
+<select id="phase"><option>定稿</option><option>初稿（未評選）</option></select>
+<div id="work"><h2 id="title"></h2><p id="brief"></p>
+<aside id="play"></aside><main><article><h3>Open Taste</h3><div id="left"></div></article><article><h3>一般 Codex</h3><div id="right"></div></article></main>
+<h3 id="score"></h3><div id="reason"></div></div>
+<script>
+const data=__DATA__,cards=__CARDS__, el=id=>document.getElementById(id)
+const types=['工具組','對照組','平手','皆不宜','無多數']
+for(const g of ['全部','遊戲','視覺','文案']){
+ const a=data.filter(r=>g==='全部'||g===r[1]),counts=types.map(t=>a.filter(r=>r[3]===t).length),diff=counts[0]-counts[1]
+ el('stats').innerHTML+='<tr>'+[g,a.length,...counts,(100*diff/a.length).toFixed(1)+' pp'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ if(g==='全部')el('net').textContent='Open Taste 組拿下 '+counts[0]+' 題，對照組拿下 '+counts[1]+' 題。工具組淨勝差 '+diff+' 個百分點。'
+}
+const p=el('pick')
+__PLAY__
+function draw(){
+ el('work').hidden=!p.options.length;if(!p.value){el("work").hidden=true;return}
+ const i=Number(p.value),r=data[i],f=1-el('phase').selectedIndex
+ el('title').textContent=r[0]+'　'+r[2];el('brief').textContent=r[13]
+ for(const [k,id] of [[0,'left'],[2,'right']]){
+ const target=el(id);target.replaceChildren()
+ const val=r[15+k+f]
+ function add(tag,str){const e=document.createElement(tag);e.textContent=str;target.append(e);return e}
+ if(i<30)val.forEach((path,j)=>{add('strong',j?'成功路徑':'失敗路徑');path.forEach(([n,msg])=>add('div',n+'　'+msg))})
+ else if(i<60){
+ const e=add('figure','');e.style.backgroundImage='url('+cards[k+f]+')';e.style.backgroundPosition=(i%3*50)+'% '+(Math.floor((i-30)/3)*100/9)+'%'
+ }else add('blockquote',val)
+ }
+ el('play').hidden=i>=30;if(i<30)playable(i,f)
+ el('score').textContent='定稿評選 · '+r[3]+'　工具 '+r[4]+'　對照 '+r[5]+'　平 '+r[6]+'　皆不宜 '+r[7]
+ el('reason').replaceChildren()
+ for(const [j,code,side,v,z,why] of r[14]){const line=document.createElement('p');line.textContent='評審 '+j+'（工具在 '+side+'，選 '+v+'）'+z+'　'+why;el('reason').append(line)}
+}
+function filter(){p.replaceChildren();data.forEach((r,i)=>{if((!el('domain').value||r[1]===el('domain').value)&&(!el('result').value||r[3]===el('result').value))p.add(new Option(r[0]+' '+r[2],i))});if(!p.length)p.options.add(new Option('無符合題目',''));if(!p.value){el('work').hidden=true;return}draw()}
+el('domain').onchange=el('result').onchange=filter;p.onchange=el('phase').onchange=draw
+for(const [id,d] of [['prev',-1],['next',1]])el(id).onclick=()=>{if(!p.value)return;p.selectedIndex=(p.selectedIndex+d+p.length)%p.length;draw()}
+filter()
+</script></html>
