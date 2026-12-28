@@ -1,0 +1,1 @@
+Primary: each item needs at least 3 of 5 votes for a version to win. Other items unresolved (distinguish majority tie). Include all 100 in denominator. Secondary: individual votes, decisive-only, unanimous, position, identical pairs, per-domain. No exclusion post hoc. 5 isolated Codex contexts. A/B/T/N. Each side balanced per judge within domain.
