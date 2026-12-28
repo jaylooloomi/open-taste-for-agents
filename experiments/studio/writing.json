@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "load_kit": true,
+  "domain": "writing",
+  "canonical_files": [
+    "TASTE.md",
+    "knowledge/README.md",
+    "knowledge/writing.md",
+    "taste-pool/README.md"
+  ],
+  "methods": [
+    {
+      "id": "W01",
+      "title": "Preserve voice while solving a concrete communication problem",
+      "triage_status": "candidate",
+      "file": "knowledge/writing.md",
+      "applicability": "Editorial prose, product microcopy, documentation, personal notes, and narrative game text.",
+      "counterexample": "Legal notices, compliance disclosures, API reference specs, or safety warnings where standardized, predictable structure and cautious phrasing protect precision and reduce ambiguity."
+    },
+    {
+      "id": "W02",
+      "title": "Match objective quality before testing subjective preference",
+      "triage_status": "candidate",
+      "file": "knowledge/writing.md",
+      "applicability": "Designing writing A/B benchmarks, bilingual (EN/ZH) editorial comparisons, and auditing evaluator bias.",
+      "counterexample": "Briefs where conciseness vs. elaboration *is* the core stylistic trade-off (forcing identical length would distort the judgment), or tasks with severe factual defects where correctness must be fixed before taste comparison."
+    }
+  ],
+  "cases": [],
+  "skipped_records": [],
+  "evidence_boundary": "Source-derived methods only; no approved human-reviewed Taste Pool cases matched."
+}

@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文字編輯室</title>
+<style>
+*{box-sizing:border-box}body{background:#13181e;color:#eff3f5;margin:0;font:16px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:20px}header,.row,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}small,summary,b{color:#a6dcce}h1{font-size:1.65rem;margin:12px 0 2px}p{margin:6px 0 16px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}article{padding:20px;background:#212a34;border-radius:14px;border:1px solid #364554;display:flex;flex-direction:column;gap:14px}blockquote{font:1.25rem/1.85 serif;margin:0;flex:1}article p{font-size:.9rem;color:#d5dfeb;margin:0}button,a,select,textarea{font:inherit;background:#1e2630;border-radius:8px;color:inherit;border:1px solid #607185;padding:6px 10px;cursor:pointer;text-decoration:none}button:hover,a:hover,button[aria-pressed=true]{background:#a6dcce;color:#11202b}details{margin:16px 0;color:#c7d1dd}summary{cursor:pointer}textarea{width:100%;cursor:text}footer{margin-top:14px} @media(max-width:640px){section{grid-template-columns:1fr}main{padding:12px}article{padding:14px}blockquote{font-size:1.1rem}}
+</style>
+<main>
+<header><small id="tag"></small><button id="blind">隱藏分數並打亂順序</button></header>
+<h1 id="title"></h1><p id="brief"></p>
+<section id="pair"></section>
+<div id="judgment"><b>編輯取捨</b><p id="why"></p></div>
+<div id="vote" hidden><p>哪一版更符合需求？請指出讓你做決定的字句。</p>
+<div id="buttons"><button>左／上</button> <button>右／下</button> <button>平手</button> <button>都不合適</button></div>
+<label>理由與不確定之處（僅在此頁暫存，切換題目即清空）<textarea rows="2"></textarea></label></div>
+<details><summary>分數、字數與限制</summary>
+<p>Codex 同一工作階段先寫初稿再自行審改，已接觸方法，無獨立盲測。依任務符合、資訊明確、口吻貼合、閱讀節奏各給 0–5 分，0 表示缺失，3 表示可用但有明顯弱點，5 表示未發現問題。總分為四項相加乘五，屬編輯自評，未經真人驗證。</p>
+<p>依候選方法 W01 保留聲音並檢查具體字句，以 W02 核算含標點字數及提供隱名比較。兩稿長度相差超過初稿 10% 或有事實修正時，長度或正確性可能影響偏好。未另設純校對組。檢索未找到真人案例。可請目標讀者遮分比較，再讓原作者確認語氣與資訊。</p></details>
+<footer><a id="prev">上一組</a><select id="jump" aria-label="切換情境"></select><a id="next">下一組</a></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const get=id=>document.getElementById(id)
+if(window.self!==window.top) document.querySelector("footer").style.display="none"
+const idx=Number(new URLSearchParams(location.search).get('i'))||0
+const i=Number.isInteger(idx)&&idx>=0&&idx<40?idx:0
+const d=window.writing[i]
+get('title').textContent=d.title
+get('tag').textContent='文案創作　/　'+String(i+1).padStart(2,'0')+'　共 40 組'
+for(const k of ['brief','why'])get(k).textContent=d[k]
+get('prev').href='?i='+((i+39)%40)
+get('next').href='?i='+((i+1)%40)
+window.writing.forEach((x,n)=>get('jump').add(new Option((n+1)+' '+x.title,n,false,n===i)))
+get('jump').onchange=e=>location.search='?i='+e.target.value
+let hidden=false,order=[0,1]
+function draw(){
+ get('blind').textContent=hidden?'揭曉版本與分數':'隱藏分數並打亂順序'
+ get('judgment').hidden=hidden; get('vote').hidden=!hidden
+ get('pair').innerHTML=order.map((j,n)=>{
+ let txt=[d.a,d.b][j]
+ let label=hidden?['甲','乙'][n]:['初稿','Open Taste 審查後'][j]
+ return '<article><div class="row"><b>'+label+'</b><small>'+[...txt].length+' 字</small></div><blockquote>'+txt+'</blockquote>'+(hidden?'':'<p><b>'+[d.before,d.after][j]+' / 100</b>　'+['任務','明確','口吻','節奏'].map((x,k)=>x+' '+d.scores[j][k]).join('　')+'</p>')+'</article>'
+ }).join('')
+}
+get('blind').onclick=()=>{hidden=!hidden;if(hidden){order=Math.random()<.5?[1,0]:[0,1];document.querySelectorAll('#buttons button').forEach(b=>b.removeAttribute('aria-pressed'))}draw()}
+get('buttons').onclick=e=>{if(e.target.tagName==='BUTTON')document.querySelectorAll('#buttons button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))}
+draw()
+</script></html>

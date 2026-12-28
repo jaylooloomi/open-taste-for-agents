@@ -1,0 +1,8 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>設計試樣</title><link rel=stylesheet href="base.css"><link rel=stylesheet href="revision.css"><script src="base.js"></script>
+<style>body{margin:0 auto;max-width:900px;padding:14px;color:#222;font:16px/1.6 system-ui,sans-serif;background:#fafaf8}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}h1{font-size:23px;margin:.5em 0}h2{font-size:16px}p{margin:8px 0}a{color:#165754}</style><body>
+<script src="data.js"></script>
+<script>
+const i=Math.max(0,Math.min(29,parseInt(new URLSearchParams(location.search).get("i"))||0)), d=drafts[i], row=window.design[i]
+document.body.innerHTML='<h1>'+d[0]+'</h1><p>'+d[1]+'</p><main>'+[0,1].map(j=>'<section><h2>'+['初稿','審查後'][j]+'　'+[row.before,row.after][j]+' / 100</h2>'+render(d,(j?'r ':'')+'v'+i)+'<p>符合需求 '+row.axes[j*2]+' / 5　視覺工藝 '+row.axes[2*j+1]+' / 5</p></section>').join('')+'</main><p>'+row.why+'</p><small>Codex 自評，非真人偏好。總分為獨立整體判斷。D01–D03 候選方法，無真人案例。</small>'
+</script>

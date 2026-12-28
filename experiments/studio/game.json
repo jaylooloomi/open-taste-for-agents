@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "load_kit": true,
+  "domain": "game",
+  "canonical_files": [
+    "TASTE.md",
+    "knowledge/README.md",
+    "knowledge/game.md",
+    "taste-pool/README.md"
+  ],
+  "methods": [
+    {
+      "id": "G01",
+      "title": "Learn from behavior, not feature counts",
+      "triage_status": "candidate",
+      "file": "knowledge/game.md",
+      "applicability": "Single-screen or session-based games where player agency, pacing, and feedback clarity drive replay motivation.",
+      "counterexample": "Ambient toys, kinetic sandboxes, or introductory orientation tutorials where immediate high-stakes trade-offs can overwhelm new players instead of orienting them."
+    },
+    {
+      "id": "G02",
+      "title": "Protect the good baseline",
+      "triage_status": "candidate",
+      "file": "knowledge/game.md",
+      "applicability": "Iterative game refinement or revision rounds where an agent risks breaking a working feel while chasing polish.",
+      "counterexample": "Early divergent prototyping when the baseline is fundamentally broken and a clean architectural rewrite is needed rather than incremental protection; also do not require unanimous human agreement across diverse player subgroups (preserve subgroup dissent instead of hiding it)."
+    }
+  ],
+  "cases": [],
+  "skipped_records": [],
+  "evidence_boundary": "Source-derived methods only; no approved human-reviewed Taste Pool cases matched."
+}
