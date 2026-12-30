@@ -81,6 +81,8 @@ These are small, automated checks from 2026-12-25, not evidence of human prefere
 | [Making a small game](experiments/OT-FUN-001/2026-12-25/REPORT.md) | Open Taste found long waits at shortcut gates in its own first version and cut them by 40%. It also took 35% longer than using no guidance and left a scrolling problem on mobile. |
 | [Moving to a new context](experiments/OT-TRANSFER-001/2026-12-25/REPORT.md) | The second game fit on one mobile screen, but took almost twice as long to make as the version without guidance. |
 
+In Studio, search by displayed ID (e.g. `001`) or filter by author score change. Unsaved preferences stay in memory until reload or close. Save to keep them in this browser.
+
 In the game test, a 39-word style note gave a cleaner mobile screen than Open Taste did. We have no evidence yet that Open Taste beats a short, well-written note. That is the next question to answer.
 
 ## Compatibility

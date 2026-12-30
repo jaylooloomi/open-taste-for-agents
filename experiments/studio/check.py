@@ -43,3 +43,49 @@ with sync_playwright() as p:
  assert t.evaluate('document.documentElement.scrollWidth<=375')
  t.screenshot(path='/tmp/phone.png')
  assert not errors,errors
+ for width in (375,768,1320):
+  t.set_viewport_size(dict(width=width,height=820))
+  for number in ('001','010','100','001'):
+   t.fill('#q',number)
+   assert t.locator('#list button').count()==1
+   assert t.evaluate('current.n')==int(number)
+  t.fill('#q','')
+  t.locator('article details').evaluate('(el)=>el.open=true')
+  t.fill('#reason',str(width))
+  t.select_option('#vote',index=2)
+  t.wait_for_function("document.querySelector('#stage').contentDocument?.querySelector('.actions')")
+  game=t.frame_locator('#stage').locator('.actions button').first
+  game.click()
+  state=t.frame_locator('#stage').locator('main').inner_text()
+  t.select_option('#sort',index=1)
+  assert t.frame_locator('#stage').locator('main').inner_text()==state
+  t.click('#next')
+  assert t.input_value('#reason')==''
+  t.click('#prev')
+  t.fill('#q','999')
+  assert t.locator('article').is_hidden()
+  t.fill('#q','001')
+  assert t.input_value('#reason')==str(width)
+  assert '尚未儲存' in t.inner_text('#status')
+  t.click('#save')
+  t.reload()
+  assert t.input_value('#reason')==str(width)
+  assert t.evaluate("document.querySelector('#vote').selectedIndex")==2
+  for value,count in [('-1',6),('0',11),('1',83),('',100)]:
+   t.select_option('#change',value)
+   assert t.locator('#list button').count()==count
+   assert t.evaluate('document.documentElement.scrollWidth')<=width
+  t.fill('#q','001')
+  t.reload()
+ t.evaluate("localStorage.setItem('taste-1','{}')")
+ t.reload()
+ assert t.input_value('#reason')==''
+ t.evaluate("()=>{Storage.prototype.setItem=()=>{throw Error('quota')}}")
+ t.click('article summary')
+ t.fill('#reason','retry')
+ t.click('#save')
+ assert '無法儲存' in t.inner_text('#status')
+ t.click('#next')
+ t.click('#prev')
+ assert t.input_value('#reason')=='retry'
+ assert not errors,errors

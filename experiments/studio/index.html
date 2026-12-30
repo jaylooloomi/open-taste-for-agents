@@ -12,6 +12,8 @@
 <section id="summary"></section>
 <main><aside><input type="search" id="q" placeholder="搜尋 100 組作品" aria-label="搜尋作品">
 <select id="sort" aria-label="排序"><option>依編號</option><option>分差由高到低</option><option>分差由低到高</option></select>
+<select id="change" aria-label="作者自評變化"><option value="">自評變化 · 全部</option><option value="-1">退步</option><option value="0">持平</option><option value="1">改善</option></select>
+<output id="matches" aria-live="polite"></output>
 <nav id="list"></nav></aside>
 <article>
 <div class="tools"><span id="tag"></span><button id="prev" aria-label="上一組">←</button><button id="next" aria-label="下一組">→</button><a id="full" target="_blank" rel="noopener">獨立開啟 ↗</a></div>
@@ -20,9 +22,9 @@
 <details><summary>你比較喜歡哪一版？</summary>
 <p>這是已揭示版本的個人筆記。只存於此瀏覽器，不會上傳或列入評分。</p>
 <select id="vote" aria-label="個人偏好"><option>未評</option><option>原稿</option><option>修改稿</option><option>平手</option><option>都不合適</option></select>
-<input id="reason" placeholder="寫下原因" aria-label="偏好原因"><button id="save">儲存</button><span id="status"></span></details>
+<input id="reason" placeholder="寫下原因" aria-label="偏好原因"><button id="save">儲存</button><span id="status" role="status"></span></details>
 </article></main>
-<footer><a href="blind/report.html">五位評審盲測結果 ↗</a>　分數為 Codex 依各領域規準評估，跨領域分數不可直接比較。無真人盲評。　<a href="scores.csv" download>下載 100 組分數 ↓</a>　<a href="README.md">實驗方法</a></footer>
+<footer><a href="blind/report.html">修稿盲測結果 ↗</a>　清單分數為 Codex 作者自評。跨領域分數不可直接比較。無真人盲評。　<a href="scores.csv" download>下載 100 組分數 ↓</a>　<a href="README.md">實驗方法</a></footer>
 <dialog id="dialog"><form method="dialog"><button>關閉 ×</button></form><h2>聲音評選</h2><div id="log"></div></dialog>
 <script src="game/data.js"></script><script src="design/data.js"></script><script src="writing/data.js"></script>
 <script src="jury.js"></script><script src="studio.js"></script>
