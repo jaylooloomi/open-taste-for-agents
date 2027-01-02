@@ -153,6 +153,47 @@ class OpenTasteKitTests(unittest.TestCase):
             self.assertEqual(skipped_map["SYN-WITHDRAWN"], "withdrawn")
             self.assertEqual(skipped_map["SYN-WRITING"], "domain-mismatch:writing")
 
+    def test_only_an_explicit_human_reviewer_counts(self) -> None:
+        head = (
+            "---\nschema_version: '0.1'\nid: '{id}'\nrevision: 1\nstatus: human-reviewed\n"
+            "domain: visual-design\ntasks: [card]\naudience: web\ncontext: contact card\nconstraints: []\n"
+            "artifacts: [A, B]\nevaluations:{evals}\n"
+            "provenance: synthetic\npublication_consent: granted\nlicense: MIT\n---\n# Case\n"
+        )
+        rejected = {
+            "WORD": "\n  - reviewer_type: model\n    method: Simulates human preference\n    verdict: B",
+            "INLINE": "\n  - reviewer_type: model, verdict: B, note: not human",
+            "NOT-EXACT": "\n  - reviewer_type: human-simulation\n    verdict: B",
+            "ID-ONLY": "\n  - reviewer_id: human-01\n    verdict: B",
+            "NONE": " []",
+            "BLOCK-TEXT": "\n  - reviewer_type: model\n    note: |\n      reviewer_type: human\n    verdict: B",
+            "NESTED": "\n  - reviewer_type: model\n    simulated_persona:\n      reviewer_type: human",
+            "TWICE": "\n  - reviewer_type: model, note: pretend, reviewer_type: human",
+            "QUOTED-TEXT": "\n  - reviewer_type: model, note: \"x, reviewer_type: human\"",
+        }
+        accepted = {
+            "BLOCK": "\n  - reviewer_id: r1\n    reviewer_type: human\n    verdict: A",
+            "COMPACT": "\n  - reviewer_id: r1, reviewer_type: 'human', verdict: A",
+            "MIXED": "\n  - reviewer_type: model\n    verdict: B\n  - reviewer_type: human\n    verdict: A",
+            "FLOW": "\n  - {reviewer_id: \"r1\", reviewer_type: \"human\", verdict: A}",
+            "QUOTED-ID": "\n  - reviewer_id: 'r1', reviewer_type: human, verdict: A",
+            "QUOTED-KEY": "\n  - \"reviewer_type\": \"human\"",
+            "APOSTROPHE": "\n  - reason: it's calm, dims: [a, b], reviewer_type : human",
+            "ONE-LINE-LIST": " [{reviewer_type: human, verdict: A}]",
+            "FLUSH": "\n- reviewer_type: human\n  verdict: A",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for cid, evals in {**rejected, **accepted}.items():
+                path = Path(tmp) / f"{cid}.md"
+                path.write_text(head.format(id=cid, evals=evals), encoding="utf-8")
+                code, data = run_json([sys.executable, str(VALIDATOR), "--check-case", str(path), "--json"])
+                self.assertEqual(code, 1 if cid in rejected else 0, f"{cid}: {data['errors']}")
+            code, data = run_json(
+                [sys.executable, str(RETRIEVER), "--cases-dir", tmp, "--domain", "visual-design", "--max-cases", "20"]
+            )
+            self.assertEqual(code, 0)
+            self.assertEqual({c["id"] for c in data["cases"]}, set(accepted))
+
     def test_synthetic_correction_governance(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
