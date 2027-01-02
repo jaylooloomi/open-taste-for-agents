@@ -123,17 +123,84 @@ def parse_frontmatter(text: str) -> tuple[dict[str, Any] | None, str]:
     return data, body
 
 
-# `reviewer_type: human` as a field of its own: on its own line, or after other plain fields in a one-line record.
-HUMAN_REVIEWER = re.compile(
-    r"""^(?:-\s*)?\{?\s*(?:[\w-]+:\s*[^,"'{}]*,\s*)*reviewer_type:\s*(["']?)human\1\s*(?:,|\}|$)""",
-    re.IGNORECASE,
-)
+def _split_fields(text: str) -> list[str]:
+    """Split on commas outside quotes and brackets. A quote opens a string only at the start of a value."""
+    parts, depth, quote, prev, start = [], 0, "", "", 0
+    for i, ch in enumerate(text):
+        if quote:
+            if ch == quote:
+                quote = ""
+        elif ch in "\"'" and prev in ("", ":", ",", "{", "["):
+            quote = ch
+        elif ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            parts.append(text[start:i])
+            start = i + 1
+        if not ch.isspace():
+            prev = ch
+    parts.append(text[start:])
+    return parts
 
 
-def has_human_evaluation(evaluations: Any) -> bool:
-    """True only for an explicit reviewer_type: human; the word "human" elsewhere does not count."""
-    items = evaluations if isinstance(evaluations, list) else [evaluations]
-    return any(HUMAN_REVIEWER.search(str(item).strip()) for item in items)
+def _fields(text: str, split: bool = True) -> list[tuple[str, str]]:
+    text = text.strip()
+    if text.startswith("{") and text.endswith("}"):
+        text, split = text[1:-1], True
+    fields = []
+    for part in _split_fields(text) if split else [text]:
+        m = re.match(r"""^\s*(["']?)([\w-]+)\1\s*:\s*(.*)$""", part)
+        if m:
+            fields.append((m.group(2), m.group(3).strip()))
+    return fields
+
+
+def evaluation_entries(text: str) -> list[list[tuple[str, str]]]:
+    """The (key, value) fields that belong directly to each record under the front matter's `evaluations:`.
+
+    Nested mappings and block-scalar text are indented further than the record's own fields and are ignored.
+    """
+    end = text.find("\n---\n", 4)
+    if not text.startswith("---\n") or end == -1:
+        return []
+    lines = [re.sub(r"(^|\s)#.*$", "", line).rstrip() for line in text[4:end].splitlines()]
+    starts = [i for i, line in enumerate(lines) if line.startswith("evaluations:")]
+    if not starts:
+        return []
+    inline = lines[starts[-1]].split(":", 1)[1].strip()
+    if inline.startswith("[") and inline.endswith("]"):
+        return [_fields(item) for item in _split_fields(inline[1:-1]) if item.strip()]
+    entries: list[list[tuple[str, str]]] = []
+    dash_column = field_column = None
+    for line in lines[starts[-1] + 1 :]:
+        if not line:
+            continue
+        stripped = line.lstrip()
+        column = len(line) - len(stripped)
+        if column == 0 and not stripped.startswith("-"):
+            break
+        if stripped.startswith("-") and dash_column in (None, column):
+            dash_column = column
+            rest = stripped[1:].lstrip()
+            field_column = column + len(stripped) - len(rest) if rest else None
+            entries.append(_fields(rest))
+        elif entries:
+            if field_column is None:
+                field_column = column
+            if column == field_column:
+                entries[-1].extend(_fields(stripped, split=False))
+    return entries
+
+
+def has_human_evaluation(text: str) -> bool:
+    """True only if some record has exactly one reviewer_type of its own and it is `human`."""
+    for entry in evaluation_entries(text):
+        types = [value.strip("\"'").lower() for key, value in entry if key == "reviewer_type"]
+        if types == ["human"]:
+            return True
+    return False
 
 
 def check_links(repo_root: Path) -> list[str]:
@@ -236,7 +303,7 @@ def validate_case_file(path: Path, is_template: bool = False) -> list[str]:
         if status in {"human-reviewed", "revision-validated"}:
             if fm.get("publication_consent") != "granted":
                 errors.append(f"{path}: published human-reviewed case requires publication_consent: granted")
-            if not has_human_evaluation(fm.get("evaluations", [])):
+            if not has_human_evaluation(text):
                 errors.append(f"{path}: status '{status}' requires at least one human evaluation (cannot be model-only)")
             if not fm.get("license"):
                 errors.append(f"{path}: published case requires explicit 'license'")

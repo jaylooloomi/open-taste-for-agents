@@ -119,7 +119,7 @@ def inspect_cases(cases_root: Path, domain: str, query: str, max_cases: int) -> 
             if fm.get("publication_consent") != "granted":
                 skipped.append({"id": fm.get("id", p.name), "reason": "missing-publication-consent"})
                 continue
-            if not has_human_evaluation(fm.get("evaluations", [])):
+            if not has_human_evaluation(text):
                 skipped.append({"id": fm.get("id", p.name), "reason": "no-human-evaluation"})
                 continue
 
