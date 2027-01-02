@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from validate_kit import parse_frontmatter
+from validate_kit import has_human_evaluation, parse_frontmatter
 
 DOMAIN_FILE_MAP = {
     "game": "game.md",
@@ -119,9 +119,7 @@ def inspect_cases(cases_root: Path, domain: str, query: str, max_cases: int) -> 
             if fm.get("publication_consent") != "granted":
                 skipped.append({"id": fm.get("id", p.name), "reason": "missing-publication-consent"})
                 continue
-            evals = fm.get("evaluations", [])
-            eval_blob = " ".join(str(x) for x in evals) if isinstance(evals, list) else str(evals)
-            if "human" not in eval_blob.lower():
+            if not has_human_evaluation(fm.get("evaluations", [])):
                 skipped.append({"id": fm.get("id", p.name), "reason": "no-human-evaluation"})
                 continue
 

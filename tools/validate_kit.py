@@ -123,6 +123,19 @@ def parse_frontmatter(text: str) -> tuple[dict[str, Any] | None, str]:
     return data, body
 
 
+# `reviewer_type: human` as a field of its own: on its own line, or after other plain fields in a one-line record.
+HUMAN_REVIEWER = re.compile(
+    r"""^(?:-\s*)?\{?\s*(?:[\w-]+:\s*[^,"'{}]*,\s*)*reviewer_type:\s*(["']?)human\1\s*(?:,|\}|$)""",
+    re.IGNORECASE,
+)
+
+
+def has_human_evaluation(evaluations: Any) -> bool:
+    """True only for an explicit reviewer_type: human; the word "human" elsewhere does not count."""
+    items = evaluations if isinstance(evaluations, list) else [evaluations]
+    return any(HUMAN_REVIEWER.search(str(item).strip()) for item in items)
+
+
 def check_links(repo_root: Path) -> list[str]:
     errors: list[str] = []
     link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -223,9 +236,7 @@ def validate_case_file(path: Path, is_template: bool = False) -> list[str]:
         if status in {"human-reviewed", "revision-validated"}:
             if fm.get("publication_consent") != "granted":
                 errors.append(f"{path}: published human-reviewed case requires publication_consent: granted")
-            evals = fm.get("evaluations", [])
-            eval_blob = " ".join(str(x) for x in evals) if isinstance(evals, list) else str(evals)
-            if "human" not in eval_blob.lower():
+            if not has_human_evaluation(fm.get("evaluations", [])):
                 errors.append(f"{path}: status '{status}' requires at least one human evaluation (cannot be model-only)")
             if not fm.get("license"):
                 errors.append(f"{path}: published case requires explicit 'license'")
